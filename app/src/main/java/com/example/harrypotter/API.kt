@@ -19,7 +19,6 @@ private val retrofit = Retrofit.Builder()
 
 interface CharactersAPIService {
     @GET("characters")
-
     suspend fun getCharacters(): List<Character>
 }
 
