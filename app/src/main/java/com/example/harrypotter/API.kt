@@ -6,7 +6,8 @@ import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 import retrofit2.http.GET
 
-const val BASE_URL = "https://hp-api.onrender.com/api/"
+const val BASE_URL = "https://hp-api.onrender.com/"
+// const val BASE_URL = "https://jsonplaceholder.typicode.com/"
 
 val moshiBuilder = Moshi.Builder()
     .add(KotlinJsonAdapterFactory())
@@ -18,11 +19,11 @@ private val retrofit = Retrofit.Builder()
     .build()
 
 interface CharactersAPIService {
-    @GET("characters")
+    @GET("api/characters")
     suspend fun getCharacters(): List<Character>
 }
 
-object APIService{
+object  APIService{
     val retrofitCharactersService : CharactersAPIService by lazy {
         retrofit.create(CharactersAPIService::class.java) }
 }

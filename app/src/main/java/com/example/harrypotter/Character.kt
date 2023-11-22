@@ -15,7 +15,7 @@ data class Character(
     @Json(name = "ancestry")
     val ancestry: String,
     @Json(name = "dateOfBirth")
-    val dateOfBirth: String,
+    val dateOfBirth: String?,
     @Json(name = "eyeColour")
     val eyeColour: String,
     @Json(name = "gender")
@@ -43,5 +43,5 @@ data class Character(
     @Json(name = "wizard")
     val wizard: Boolean,
     @Json(name = "yearOfBirth")
-    val yearOfBirth: Int
+    val yearOfBirth: Int?
 )
