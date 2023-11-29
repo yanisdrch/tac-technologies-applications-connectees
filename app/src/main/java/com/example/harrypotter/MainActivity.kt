@@ -43,7 +43,6 @@ class MainActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background
                 ) {
                     CharactersView(vm)
-
                 }
             }
         }

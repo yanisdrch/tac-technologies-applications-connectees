@@ -29,6 +29,7 @@ data class Character(
     @Ignore val wizard: Boolean,
     @Ignore val yearOfBirth: Int?
     */
+    val idPrim : Int,
     val id: String,
     val name: String
 

@@ -8,6 +8,7 @@ import com.example.harrypotter.Wand
 @Entity(tableName = FAVORITE_TABLE)
 data class Favorite(
     @PrimaryKey(autoGenerate = true)
+    /*
     val actor: String,
     val alive: Boolean,
     val alternateActors: List<String>,
@@ -20,12 +21,14 @@ data class Favorite(
     val hogwartsStaff: Boolean,
     val hogwartsStudent: Boolean,
     val house: String,
-    val id: String,
     val image: String,
-    val name: String,
     val patronus: String,
     val species: String,
     val wand: Wand,
     val wizard: Boolean,
-    val yearOfBirth: Int?
+    val yearOfBirth: Int?,
+    */
+    val idPrim : Int,
+    val id: String,
+    val name: String
 )

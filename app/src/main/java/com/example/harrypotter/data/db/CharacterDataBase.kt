@@ -62,8 +62,8 @@ abstract class CharacterDataBase : RoomDatabase() {
                     val characterDao = database.characterDao()
                     characterDao.deleteAllCharacters()
                     val initialCharacters = listOf(
-                        Character(id = "9e3f7ce4-b9a7-4244-b709-dae5c1qsdqd8", name = "Yanis D"),
-                        Character(id = "9e3f7ce4-b9a7-4244-b709-qsdqdqdq", name = "Jerem D"),
+                        Character(id = "9e3f7ce4-b9a7-4244-b709-dae5c1qsdqd8", name = "Yanis D", idPrim = 1),
+                        Character(id = "9e3f7ce4-b9a7-4244-b709-qsdqdqdq", name = "Jerem D", idPrim = 2),
                     )
                     characterDao.insertAllCharacters(initialCharacters)
                 }
