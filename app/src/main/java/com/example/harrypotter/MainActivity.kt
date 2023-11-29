@@ -59,7 +59,6 @@ fun CharactersView(vm: CharactersViewModel) {
                 title = {
                     Row {
                         Text("Characters")
-
                     }
                 })
         },
