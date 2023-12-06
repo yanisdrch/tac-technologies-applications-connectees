@@ -17,16 +17,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.AlertDialog
 import android.content.Context
-import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.widget.Toast
@@ -78,10 +75,13 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.harrypotter.ui.theme.HarrypotterTheme
 import kotlinx.coroutines.launch
+import com.example.harrypotter.data.model.Character
 
 class MainActivity : ComponentActivity() {
 
-    val vm: CharactersViewModel by viewModels()
+    val vm: CharactersViewModel by viewModels {
+        CharactersViewModel.CharactersViewModelFactory((application as CharacterApplication).repository)
+    }
     var shouldExitApp = true
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -363,7 +363,7 @@ fun GreetingPreview() {
         Greeting("Android")
     }
 }
-
+/*
 @Composable
 fun AfficheListeCharacters(vm: CharactersViewModel) {
     // on écoute les variables du viewmodel
@@ -377,7 +377,7 @@ fun AfficheListeCharacters(vm: CharactersViewModel) {
             // activité, un composable, une boite de dialogue
             onClick = {
                 scope.launch {
-                    val idCharacter: Long = vm.addCharacter(Character(0, "roro", "titi"))
+                    val idCharacter: Long = vm.addCharacter(Character(id = "9e3f7ce4-b9a7-4244-b709-dae5c1qsdqd8", name = "Yanis D", idPrim = 1))
 //                        lastId = idCharacter
 
                     Log.d("BDD", "ajout du livre n° $idCharacter")
@@ -434,3 +434,5 @@ fun AfficheListeCharacters(vm: CharactersViewModel) {
         }
     }
 }
+*/
+

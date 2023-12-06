@@ -75,7 +75,7 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
         return repository.getCharacterFromRoom(characterId)
     }
 
-    suspend fun addCharacter(character: Character): Long {
+    suspend fun addCharacter(character: com.example.harrypotter.data.model.Character): Long {
         idCharacter.value = repository.addCharacterToRoom(character)
         refreshCharacters() // Mise à jour manuelle des données car on n'a plus de Flow
         return idCharacter.value
