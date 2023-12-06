@@ -103,14 +103,12 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private fun prepareNavigationDrawerItems(): List<NavigationItem> {
-    val drawerItemsList = arrayListOf<NavigationItem>()
+private fun prepareNavigationDrawerItems(): List<NavigationItem> = listOf(
+    NavigationItem.Home,
+    NavigationItem.Favorite,
+    NavigationItem.Settings
+)
 
-    // add items
-    drawerItemsList.add(NavigationItem.Home)
-
-    return drawerItemsList
-}
 
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @OptIn(ExperimentalMaterial3Api::class)
@@ -180,6 +178,28 @@ fun CharactersView(
                             }
                             when (item) {
                                 NavigationItem.Home -> navController.navigate("home")
+
+                                NavigationItem.DateRange -> TODO()
+                                NavigationItem.Menu -> TODO()
+                                NavigationItem.Share -> TODO()
+                                NavigationItem.Slytherin -> TODO()
+                                NavigationItem.Gryffindor -> TODO()
+                                NavigationItem.Ravenclaw -> TODO()
+                                NavigationItem.Hufflepuff -> TODO()
+
+                                NavigationItem.Favorite -> navController.navigate("favorite")
+                                {
+                                    popUpTo("home") {
+                                        inclusive = true
+                                    }
+                                }
+
+                                NavigationItem.Settings -> navController.navigate("settings")
+                                {
+                                    popUpTo("home") {
+                                        inclusive = true
+                                    }
+                                }
                             }
                             selectedItem.value = item
                         },
@@ -192,13 +212,14 @@ fun CharactersView(
     {
         Scaffold(
             topBar = {
-                TopAppBar(
-                    title = {
-                        Row {
-                            Text("Characters")
-                        }
-                    })
-            }
+                MyTopAppBar(contextForToast, dateDialogState) {
+                    // comportement du bouton de menu
+                    coroutineScope.launch {
+                        drawerState.open()
+                    }
+                }
+            },
+            bottomBar = { MyBottomBar(contextForToast = contextForToast, navController = navController) }
         ) {
             NavHost(
                 modifier = modifier,
@@ -208,8 +229,126 @@ fun CharactersView(
                 composable("home") {
                     Home(navController, vm)
                 }
+                composable("favorite") {
+                    Favorite(navController)
+                }
+                composable("settings") {
+                    Settings(navController)
+                }
+                composable("slytherin") {
+                    Slytherin(navController, vm)
+                }
+                composable("gryffindor") {
+                    Gryffindor(navController, vm)
+                }
+                composable("ravenclaw") {
+                    Ravenclaw(navController, vm)
+                }
+                composable("hufflepuff") {
+                    Hufflepuff(navController, vm)
+                }
+
             }
         }
+    }
+    DateDialogScreen(dialogState = dateDialogState)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MyTopAppBar(context: Context, dialogState: MutableState<Boolean>, onNavIconClick: () -> Unit) {
+    TopAppBar(
+        title = { Text(text = "Simple TopAppBar") },
+        modifier = Modifier,
+        navigationIcon = {
+            IconButton(
+                onClick = {
+                    onNavIconClick()
+                }
+            ) {
+                Icon(
+                    imageVector = NavigationItem.Menu.icon,
+                    contentDescription = "Open Navigation Items"
+                )
+            }
+        },
+        actions = {
+            IconButton(onClick = {
+                Toast.makeText(context, "Choix de date", Toast.LENGTH_SHORT)
+                    .show()
+                dialogState.value = true
+            }) {
+                Icon(NavigationItem.DateRange.icon, contentDescription = "Localized description")
+            }
+            IconButton(onClick = {
+                Toast.makeText(context, "Partager", Toast.LENGTH_SHORT)
+                    .show()
+            }) {
+                Icon(NavigationItem.Share.icon, contentDescription = "Localized description")
+            }
+        }
+    )
+}
+
+@Composable
+fun MyBottomBar(contextForToast: Context, navController: NavHostController) {
+
+    // on garde en mémoire le dernier item cliqué. Par défaut on ne veut rien de sélectionné.
+    var selectedItem by remember { mutableStateOf(-1) }
+
+    // liste des items de la barre
+    val navigationItems = listOf(
+        NavigationItem.Home,
+        NavigationItem.Slytherin,
+        NavigationItem.Gryffindor,
+        NavigationItem.Ravenclaw,
+        NavigationItem.Hufflepuff
+        )
+
+    NavigationBar {
+        val navBackStackEntry by navController.currentBackStackEntryAsState()
+        val currentDestination = navBackStackEntry?.destination
+
+        navigationItems.forEachIndexed { index, item ->
+            NavigationBarItem(
+                icon = {
+                    Icon(item.icon, contentDescription = null)
+                },
+                label = { Text(item.label) },
+//                    selected = selectedItem == index,
+                selected = currentDestination?.hierarchy?.any { it.route == item.label } == true,
+                onClick = {
+                    navController.navigate(item.label) {
+                        popUpTo("home") {
+                            inclusive = true
+                        }
+                    }
+                    selectedItem = index
+                }
+            )
+        }
+    }
+
+}
+
+@Composable
+fun DateDialogScreen(dialogState: MutableState<Boolean>) {
+    if (dialogState.value) {
+        AlertDialog(
+            onDismissRequest = { dialogState.value = false },
+            title = { Text("Choisissez une date") },
+            text = { Text("TODO : Afficher un calendirer") },
+            confirmButton = {
+                TextButton(content = { Text(text = "Valider") },
+                    onClick = { dialogState.value = false }
+                )
+            },
+            dismissButton = {
+                TextButton(content = { Text(text = "Annuler") },
+                    onClick = { dialogState.value = false }
+                )
+            }
+        )
     }
 }
 

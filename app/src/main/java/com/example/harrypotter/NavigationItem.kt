@@ -17,5 +17,15 @@ import androidx.compose.ui.graphics.vector.ImageVector
 sealed class NavigationItem(val label: String, val icon: ImageVector) {
 
     object Home : NavigationItem("Home", Icons.Filled.Home)
+    object Slytherin : NavigationItem("Slytherin", Icons.Filled.Home)
+    object Gryffindor : NavigationItem("Gryffindor", Icons.Filled.Home)
+    object Ravenclaw : NavigationItem("Ravenclaw", Icons.Filled.Home)
+    object Hufflepuff : NavigationItem("Hufflepuff", Icons.Filled.Home)
+    object Menu : NavigationItem("Menu", Icons.Default.Menu)
+    object DateRange : NavigationItem("Date", Icons.Filled.DateRange)
+    object Share : NavigationItem("Partager", Icons.Filled.Share)
+    object Favorite : NavigationItem("Favorite", Icons.Filled.Favorite)
+    object Settings : NavigationItem("Settings", Icons.Filled.Settings)
+
 
 }
