@@ -6,10 +6,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.example.harrypotter.data.repository.CharacterRepository
 import kotlinx.coroutines.launch
 
+//class CharactersViewModel(private val repository: CharacterRepository) : ViewModel() {
 class CharactersViewModel : ViewModel() {
+
     // les données reçues de l'API
     private val _characters = mutableStateOf<List<Character>>(listOf())
 
@@ -41,4 +45,15 @@ class CharactersViewModel : ViewModel() {
             }
         }
     }
+/*
+    class CharactersViewModelFactory(private val repository: CharacterRepository) : ViewModelProvider.Factory {
+        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+            if (modelClass.isAssignableFrom(CharactersViewModel::class.java)) {
+                @Suppress("UNCHECKED_CAST")
+                return CharactersViewModel(repository) as T
+            }
+            throw IllegalArgumentException("Unknown ViewModel class")
+        }
+
+    }*/
 }

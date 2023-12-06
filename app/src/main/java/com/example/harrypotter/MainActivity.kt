@@ -32,6 +32,8 @@ import com.example.harrypotter.ui.theme.HarrypotterTheme
 
 class MainActivity : ComponentActivity() {
 
+    //val vm: CharactersViewModel by viewModels()
+
     val vm: CharactersViewModel by viewModels()
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
