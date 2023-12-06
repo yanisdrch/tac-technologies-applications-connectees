@@ -22,50 +22,343 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.lifecycleScope
-import com.example.harrypotter.data.model.Character
+import android.annotation.SuppressLint
+import android.app.Activity
+import android.app.AlertDialog
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.net.Uri
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.FabPosition
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ModalDrawerSheet
+import androidx.compose.material3.ModalNavigationDrawer
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationDrawerItem
+import androidx.compose.material3.NavigationDrawerItemDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 import com.example.harrypotter.ui.theme.HarrypotterTheme
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
-    private var lastId: Long = 0
-
-    // le viewmodel doit connaître le repository. On utilise donc une Factory.
-    val charactersViewModel: CharactersViewModel by viewModels {
-        CharactersViewModel.CharactersViewModelFactory((application as CharacterApplication).repository)
-    }
-
+    val vm: CharactersViewModel by viewModels()
+    var shouldExitApp = true
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             HarrypotterTheme {
                 // A surface container using the 'background' color from the theme
-                Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-
-                    LaunchedEffect(key1 = "toto") {
-                        lifecycleScope.launch {
-                            for (i in 1..10) {
-                                val character = Character(id = "9e3f7ce4-b9a7-4244-b709-dae5c1qsdqd8", name = "Yanis D", idPrim = 1)
-                                val idCharacter: Long = charactersViewModel.addCharacter(character)
-                                lastId = idCharacter
-
-                                Log.d("BDD", "insert livre $i - $idCharacter")
-                                /*
-                                for (j in 1..3) {
-                                    val comment = Comment(0, "comment $i-$j", "pseudo $i-$j", bookId = idBook.toInt())
-                                    charactersViewModel.addComment(comment)
-                                    Log.d("BDD", "insert comment $i-$j,  pseudo $i-$j, bookId = ${idBook.toInt()}")
-                                }
-                                */
-
-                            }
-                        }
-                    }
-                    AfficheListeCharacters(charactersViewModel)
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    CharactersView(vm = vm, shouldExitApp = shouldExitApp)
                 }
             }
         }
+    }
+}
+
+private fun prepareNavigationDrawerItems(): List<NavigationItem> = listOf(
+    NavigationItem.Home,
+    NavigationItem.Favorite,
+    NavigationItem.Settings
+)
+
+
+@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CharactersView(
+    vm: CharactersViewModel,
+    modifier: Modifier = Modifier,
+    startDestination: String = "home",
+    shouldExitApp: Boolean,
+    navController: NavHostController = rememberNavController(),
+) {
+    // on affiche ou non la boite de dialogue pour la date en utilisant un State
+    val dateDialogState = remember { mutableStateOf(false) }
+
+    // on mémorise l'état du menu (ouvert ou fermé)
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+
+    // liste des éléments du menu glissant
+    val drawerItemList = prepareNavigationDrawerItems()
+
+    // on se rappelle de l'élément sélectionné dans le menu glissant
+    val selectedItem = remember { mutableStateOf(drawerItemList[0]) }
+
+    // on a besoin d'un contexte pour afficher des toasts
+    val contextForToast = LocalContext.current.applicationContext
+
+    // on o besoin de connaître l'état de la zone d'affichage des snackbars
+    val snackbarHostState = remember { SnackbarHostState() }
+
+    // scope des coroutines pour lancer l'affichage de toast par exemple
+    val coroutineScope = rememberCoroutineScope()
+
+    // petit compteur juste pour affichage dans les snackbars
+    var clickCount by remember { mutableStateOf(0) }
+
+    // Contexte pour sortir de l'application (entre autres)
+    val context = LocalContext.current
+
+    BackHandler(enabled = shouldExitApp, onBack = {
+        if (shouldExitApp) {
+            // Si shouldExitApp est vrai, quittez l'application
+            (context as? Activity)?.finish()
+        } else {
+            // Sinon, retournez à l'écran précédent
+            navController.popBackStack()
+        }
+    })
+
+    // Le menu glissant
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        drawerContent = {
+            // contenu du menu glissant
+            ModalDrawerSheet {
+                Spacer(Modifier.height(12.dp))
+                drawerItemList.forEach { item ->
+                    // un élément du menu glissant
+                    NavigationDrawerItem(
+                        icon = { Icon(imageVector = item.icon, contentDescription = null) },
+                        label = { Text(text = item.label) },
+                        selected = (item == selectedItem.value),
+                        onClick = {
+                            coroutineScope.launch {
+                                Toast.makeText(contextForToast, item.label, Toast.LENGTH_SHORT)
+                                    .show()
+                                drawerState.close()
+                            }
+                            when (item) {
+                                NavigationItem.Home -> navController.navigate("home")
+
+                                NavigationItem.DateRange -> TODO()
+                                NavigationItem.Menu -> TODO()
+                                NavigationItem.Share -> TODO()
+                                NavigationItem.Slytherin -> TODO()
+                                NavigationItem.Gryffindor -> TODO()
+                                NavigationItem.Ravenclaw -> TODO()
+                                NavigationItem.Hufflepuff -> TODO()
+
+                                NavigationItem.Favorite -> navController.navigate("favorite")
+                                {
+                                    popUpTo("home") {
+                                        inclusive = true
+                                    }
+                                }
+
+                                NavigationItem.Settings -> navController.navigate("settings")
+                                {
+                                    popUpTo("home") {
+                                        inclusive = true
+                                    }
+                                }
+                            }
+                            selectedItem.value = item
+                        },
+                        modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding)
+                    )
+                }
+            }
+        }
+    )
+    {
+        Scaffold(
+            topBar = {
+                MyTopAppBar(contextForToast, dateDialogState) {
+                    // comportement du bouton de menu
+                    coroutineScope.launch {
+                        drawerState.open()
+                    }
+                }
+            },
+            bottomBar = { MyBottomBar(contextForToast = contextForToast, navController = navController) }
+        ) {
+            NavHost(
+                modifier = modifier,
+                navController = navController,
+                startDestination = startDestination
+            ) {
+                composable("home") {
+                    Home(navController, vm)
+                }
+                composable("favorite") {
+                    Favorite(navController)
+                }
+                composable("settings") {
+                    Settings(navController)
+                }
+                composable("slytherin") {
+                    Slytherin(navController, vm)
+                }
+                composable("gryffindor") {
+                    Gryffindor(navController, vm)
+                }
+                composable("ravenclaw") {
+                    Ravenclaw(navController, vm)
+                }
+                composable("hufflepuff") {
+                    Hufflepuff(navController, vm)
+                }
+
+            }
+        }
+    }
+    DateDialogScreen(dialogState = dateDialogState)
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MyTopAppBar(context: Context, dialogState: MutableState<Boolean>, onNavIconClick: () -> Unit) {
+    TopAppBar(
+        title = { Text(text = "Simple TopAppBar") },
+        modifier = Modifier,
+        navigationIcon = {
+            IconButton(
+                onClick = {
+                    onNavIconClick()
+                }
+            ) {
+                Icon(
+                    imageVector = NavigationItem.Menu.icon,
+                    contentDescription = "Open Navigation Items"
+                )
+            }
+        },
+        actions = {
+            IconButton(onClick = {
+                Toast.makeText(context, "Choix de date", Toast.LENGTH_SHORT)
+                    .show()
+                dialogState.value = true
+            }) {
+                Icon(NavigationItem.DateRange.icon, contentDescription = "Localized description")
+            }
+            IconButton(onClick = {
+                Toast.makeText(context, "Partager", Toast.LENGTH_SHORT)
+                    .show()
+            }) {
+                Icon(NavigationItem.Share.icon, contentDescription = "Localized description")
+            }
+        }
+    )
+}
+
+@Composable
+fun MyBottomBar(contextForToast: Context, navController: NavHostController) {
+
+    // on garde en mémoire le dernier item cliqué. Par défaut on ne veut rien de sélectionné.
+    var selectedItem by remember { mutableStateOf(-1) }
+
+    // liste des items de la barre
+    val navigationItems = listOf(
+        NavigationItem.Home,
+        NavigationItem.Slytherin,
+        NavigationItem.Gryffindor,
+        NavigationItem.Ravenclaw,
+        NavigationItem.Hufflepuff
+        )
+
+    NavigationBar {
+        val navBackStackEntry by navController.currentBackStackEntryAsState()
+        val currentDestination = navBackStackEntry?.destination
+
+        navigationItems.forEachIndexed { index, item ->
+            NavigationBarItem(
+                icon = {
+                    Icon(item.icon, contentDescription = null)
+                },
+                label = { Text(item.label) },
+//                    selected = selectedItem == index,
+                selected = currentDestination?.hierarchy?.any { it.route == item.label } == true,
+                onClick = {
+                    navController.navigate(item.label) {
+                        popUpTo("home") {
+                            inclusive = true
+                        }
+                    }
+                    selectedItem = index
+                }
+            )
+        }
+    }
+
+}
+
+@Composable
+fun DateDialogScreen(dialogState: MutableState<Boolean>) {
+    if (dialogState.value) {
+        AlertDialog(
+            onDismissRequest = { dialogState.value = false },
+            title = { Text("Choisissez une date") },
+            text = { Text("TODO : Afficher un calendirer") },
+            confirmButton = {
+                TextButton(content = { Text(text = "Valider") },
+                    onClick = { dialogState.value = false }
+                )
+            },
+            dismissButton = {
+                TextButton(content = { Text(text = "Annuler") },
+                    onClick = { dialogState.value = false }
+                )
+            }
+        )
+    }
+}
+
+@Composable
+fun Greeting(name: String, modifier: Modifier = Modifier) {
+    Text(
+        text = "Hello $name!",
+        modifier = modifier
+    )
+}
+
+@Preview(showBackground = true)
+@Composable
+fun GreetingPreview() {
+    HarrypotterTheme {
+        Greeting("Android")
     }
 }
 
