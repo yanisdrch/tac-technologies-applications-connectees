@@ -19,10 +19,10 @@ interface CharacterDAO {
     // ------------- les livres ------------
 
     @Query("SELECT * FROM $CHARACTER_TABLE ORDER BY id DESC")
-    fun getCharacters(): Flow<Characters>
+    fun getCharacters(): List<Character>
 
     @Query("SELECT * FROM $CHARACTER_TABLE WHERE id = :id")
-    suspend fun getCharacter(id: Int): Character
+    suspend fun getCharacter(id: Long): Character
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addCharacter(character: Character): Long
