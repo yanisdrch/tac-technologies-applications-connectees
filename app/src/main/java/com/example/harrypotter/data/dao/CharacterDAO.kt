@@ -16,7 +16,6 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface CharacterDAO {
 
-    // ------------- les livres ------------
 
     @Query("SELECT * FROM $CHARACTER_TABLE ORDER BY id DESC")
     fun getCharacters(): List<Character>
@@ -36,10 +35,23 @@ interface CharacterDAO {
     @Query("SELECT * FROM $CHARACTER_TABLE WHERE id = :id")
     suspend fun getCharacter(id: Long): Character
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun addComment(favorite: Favorite)
 
+    @Query("DELETE FROM $FAVORITE_TABLE")
+    fun deleteAllFavorites()
+
+    @Query("SELECT * FROM $FAVORITE_TABLE")
+    suspend fun getFavoriteCharacters(): List<Character>
+
+    @Query("DELETE FROM $FAVORITE_TABLE WHERE id = :id")
+    suspend fun deleteFavorite(id: Long)
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addCharacter(character: Character): Long
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun addFavorite(favorite: Favorite): Long
 
     @Update
     suspend fun updateCharacter(character: Character)

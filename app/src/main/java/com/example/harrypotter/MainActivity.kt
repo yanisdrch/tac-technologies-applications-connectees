@@ -227,7 +227,7 @@ fun CharactersView(
                     Home(navController, vm)
                 }
                 composable("favorite") {
-                    Favorite(navController)
+                    Favorite(navController, vm)
                 }
                 composable("settings") {
                     Settings(navController)

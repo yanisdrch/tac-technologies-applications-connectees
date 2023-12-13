@@ -7,14 +7,12 @@ import com.example.harrypotter.Wand
 
 @Entity(tableName = FAVORITE_TABLE)
 data class Favorite(
-    @PrimaryKey(autoGenerate = true)
-    /*
     val actor: String,
     val alive: Boolean,
-    val alternateActors: List<String>,
-    val alternateNames: List<String>,
+    val alternateActors: List<String>? = emptyList(),
+    val alternateNames: List<String>? = emptyList(),
     val ancestry: String,
-    val dateOfBirth: String?,
+    val dateOfBirth: String? = null,
     val eyeColour: String,
     val gender: String,
     val hairColour: String,
@@ -26,9 +24,8 @@ data class Favorite(
     val species: String,
     val wand: Wand,
     val wizard: Boolean,
-    val yearOfBirth: Int?,
-    */
-    val idPrim : Int,
+    val yearOfBirth: Int? = null,
+    @PrimaryKey
     val id: String,
     val name: String
 )

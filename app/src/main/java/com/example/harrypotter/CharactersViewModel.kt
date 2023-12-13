@@ -31,6 +31,8 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
 
     private val _hufflepuffCharacters: MutableState<List<Character>> = mutableStateOf(emptyList())
 
+    private val _favoriteCharacters: MutableState<List<Character>> = mutableStateOf(emptyList())
+
     // les données exposées à l'IHM
     val characters: State<List<Character>> = _characters
 
@@ -42,12 +44,15 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
 
     val hufflepuffCharacters: State<List<Character>> = _hufflepuffCharacters
 
+    val favoriteCharacters: State<List<Character>> = _favoriteCharacters
+
     // message d'erreur éventuel
     var errorMessage: String by mutableStateOf("")
 
     // au lancement on récupère les données de l'API
     init {
         Log.d("tag","init")
+        refreshFavoriteCharacters()
         refreshCharacters()
     }
 
@@ -75,6 +80,20 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
                 _hufflepuffCharacters.value = hufflepuffCharactersFromRoom
             } catch (e: Exception) {
                 Log.e("CharactersViewModel", "Error refreshing characters", e)
+                errorMessage = e.message.toString()
+            }
+        }
+    }
+
+    fun refreshFavoriteCharacters () {
+        viewModelScope.launch {
+            try {
+                val favoriteCharactersFromRoom = repository.getFavoriteCharactersFromRoom()
+                Log.d("CharactersViewModel", "Retrieved ${favoriteCharactersFromRoom.size} favorite characters from Room")
+                _favoriteCharacters.value = favoriteCharactersFromRoom  // Update _characters with characters from Room
+                
+            } catch (e: Exception) {
+                Log.e("CharactersViewModel", "Error refreshing favorite characters", e)
                 errorMessage = e.message.toString()
             }
         }

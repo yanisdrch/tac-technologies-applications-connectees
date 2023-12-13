@@ -254,24 +254,44 @@ fun Hufflepuff(navController: NavHostController, vm : CharactersViewModel) {
 }
 
 @Composable
-fun Favorite(navController: NavHostController) {
-    val modifier = Modifier
-        .fillMaxSize()
-        .wrapContentSize(Alignment.Center)
-    Column(
-        modifier = Modifier
-            .fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        // Composant Text avec l'alignement spécifié
-        Text(
-            text = "Favorite",
-            modifier = modifier,
-            textAlign = TextAlign.Center, // Vous pouvez changer l'alignement ici
-            fontSize = 24.sp,
-            color = Color.Black
-        )
+fun Favorite(navController: NavHostController, vm : CharactersViewModel) {
+    if (vm.errorMessage.isEmpty()) {
+        Column(modifier = Modifier.padding(26.dp)) {
+            LazyColumn(modifier = Modifier.fillMaxHeight()) {
+                items(vm.favoriteCharacters.value) { character ->
+                    Column {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(26.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .padding(0.dp, 0.dp, 16.dp, 0.dp)
+                            ) {
+                                val image = rememberImagePainter(data = character.image)
+                                Image(
+                                    painter = image,
+                                    contentDescription = "Character Image",
+                                    modifier = Modifier.size(50.dp)
+                                )
+                                Text(
+                                    character.name,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(start = 8.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(26.dp))
+                        }
+                        Divider()
+                    }
+                }
+            }
+        }
+    } else {
+        Text(vm.errorMessage)
     }
 }
 
