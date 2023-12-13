@@ -11,7 +11,7 @@ typealias Characters = List<Character>
 // Le Repository est une classe, mais créée une seule fois lors du lancement de l'application (cf. BookApplication)
 class CharacterRepository(private val characterDao: CharacterDAO) {
 
-    fun getAllCharactersFromRoom(): List<Character> {
+    suspend fun getAllCharactersFromRoom(): List<Character> {
         return characterDao.getCharacters()
     }
 

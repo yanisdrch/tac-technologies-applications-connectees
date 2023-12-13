@@ -38,13 +38,17 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
     fun refreshCharacters() {
         viewModelScope.launch {
             try {
-                // Utilisation de withContext pour effectuer l'opération Room sur un thread différent
-                val charactersList = withContext(Dispatchers.IO) {
-                    repository.getAllCharactersFromRoom()
+                val charactersList = APIService.retrofitCharactersService.getCharacters()
+                Log.d("CharactersViewModel", "Fetched ${charactersList.size} characters from API")
+                withContext(Dispatchers.IO) {
+                    charactersList.forEach { character ->
+                        val id = repository.addCharacterToRoom(character)
+                        Log.d("CharactersViewModel", "Inserted character with id $id into Room")
+                    }
                 }
-                _characters.value = charactersList
+                val charactersFromRoom = repository.getAllCharactersFromRoom()
+                Log.d("CharactersViewModel", "Retrieved ${charactersFromRoom.size} characters from Room")
             } catch (e: Exception) {
-                // Gestion des erreurs ici
                 Log.e("CharactersViewModel", "Error refreshing characters", e)
                 errorMessage = e.message.toString()
             }
@@ -52,8 +56,31 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
     }
 
     // un character (utilisé pour add, update....)
-    var character by mutableStateOf(Character(0, "", ""))
-
+    var character by mutableStateOf(
+        Character(
+            actor = "",
+            alive = false,
+            alternateActors = emptyList(),
+            alternateNames = emptyList(),
+            ancestry = "",
+            dateOfBirth = null,
+            eyeColour = "",
+            gender = "",
+            hairColour = "",
+            hogwartsStaff = false,
+            hogwartsStudent = false,
+            house = "",
+            image = "",
+            patronus = "",
+            species = "",
+            wand = Wand(wood = "", core = "", length = 0.0),
+            wizard = false,
+            yearOfBirth = null,
+            idPrim = 0,
+            id = "",
+            name = ""
+        )
+    )
     // on tente de récupée les données de l'API. Tout est interruptible (suspend function) ==> launch
     /*private fun getCharacters() {
         viewModelScope.launch {

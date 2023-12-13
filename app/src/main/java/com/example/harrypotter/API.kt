@@ -20,7 +20,7 @@ private val retrofit = Retrofit.Builder()
 
 interface CharactersAPIService {
     @GET("api/characters")
-    suspend fun getCharacters(): List<Character>
+    suspend fun getCharacters(): List<com.example.harrypotter.data.model.Character>
 }
 
 object  APIService{
