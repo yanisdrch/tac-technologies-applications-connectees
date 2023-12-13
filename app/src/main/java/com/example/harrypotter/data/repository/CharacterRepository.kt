@@ -19,6 +19,30 @@ class CharacterRepository(private val characterDao: CharacterDAO) {
         }
     }
 
+    suspend fun getSlytherinCharactersFromRoom(): List<Character> {
+        return withContext(Dispatchers.IO) {
+            characterDao.getSlytherinCharacters()
+        }
+    }
+
+    suspend fun getGryffindorCharactersFromRoom(): List<Character> {
+        return withContext(Dispatchers.IO) {
+            characterDao.getGryffindorCharacters()
+        }
+    }
+
+    suspend fun getRavenclawCharactersFromRoom(): List<Character> {
+        return withContext(Dispatchers.IO) {
+            characterDao.getRavenclawCharacters()
+        }
+    }
+
+    suspend fun getHufflepuffCharactersFromRoom(): List<Character> {
+        return withContext(Dispatchers.IO) {
+            characterDao.getHufflepuffCharacters()
+        }
+    }
+
     suspend fun getCharacterFromRoom(id: Long): Character {
         return characterDao.getCharacter(id)
     }

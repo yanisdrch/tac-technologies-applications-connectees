@@ -90,7 +90,7 @@ fun Slytherin(navController: NavHostController, vm : CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
         Column(modifier = Modifier.padding(26.dp)) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
-                items(vm.characters.value) { character ->
+                items(vm.slytherinCharacters.value) { character ->
                     Column {
                         Row(
                             modifier = Modifier
@@ -133,7 +133,7 @@ fun Gryffindor(navController: NavHostController, vm : CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
         Column(modifier = Modifier.padding(26.dp)) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
-                items(vm.characters.value) { character ->
+                items(vm.gryffindorCharacters.value) { character ->
                     Column {
                         Row(
                             modifier = Modifier
@@ -174,7 +174,7 @@ fun Ravenclaw(navController: NavHostController, vm : CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
         Column(modifier = Modifier.padding(26.dp)) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
-                items(vm.characters.value) { character ->
+                items(vm.ravenclawCharacters.value) { character ->
                     Column {
                         Row(
                             modifier = Modifier
@@ -216,7 +216,7 @@ fun Hufflepuff(navController: NavHostController, vm : CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
         Column(modifier = Modifier.padding(26.dp)) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
-                items(vm.characters.value) { character ->
+                items(vm.hufflepuffCharacters.value) { character ->
                     Column {
                         Row(
                             modifier = Modifier
