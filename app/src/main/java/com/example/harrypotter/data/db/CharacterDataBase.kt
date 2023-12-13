@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.harrypotter.Utils.Companion.CHARACTER_DATABASE
 import com.example.harrypotter.data.dao.CharacterDAO
@@ -13,12 +14,11 @@ import com.example.harrypotter.data.model.Favorite
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import com.example.harrypotter.utils.Converters
 
-@Database(
-    entities = [Character::class, Favorite::class],
-    version = 1,
-    exportSchema = false
-)
+
+@Database(entities = [Character::class], version = 1)
+@TypeConverters(Converters::class)
 abstract class CharacterDataBase : RoomDatabase() {
     abstract fun characterDao(): CharacterDAO
 
@@ -52,7 +52,7 @@ abstract class CharacterDataBase : RoomDatabase() {
      * Plutôt que de créer les données dans l'activité, on pourrait tout à fait le faire ici.
      */
     //TODO pour le moment, ça ne marche pas :-(
-    private class CharacterDatabaseCallback() : Callback() {
+    /*private class CharacterDatabaseCallback() : Callback() {
         override fun onCreate(db: SupportSQLiteDatabase) {
             super.onCreate(db)
             Log.d("BDD", "création de la bdd")
@@ -69,5 +69,5 @@ abstract class CharacterDataBase : RoomDatabase() {
                 }
             }
         }
-    }
+    }*/
 }
