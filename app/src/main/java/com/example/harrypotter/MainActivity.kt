@@ -29,6 +29,7 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -308,7 +309,7 @@ fun MyBottomBar(contextForToast: Context, navController: NavHostController) {
         navigationItems.forEachIndexed { index, item ->
             NavigationBarItem(
                 icon = {
-                    Icon(item.icon, contentDescription = null)
+                    Image(item.icon, contentDescription = null)
                 },
                 label = { Text(item.label) },
 //                    selected = selectedItem == index,

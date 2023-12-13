@@ -1,5 +1,6 @@
 package com.example.harrypotter
 
+import androidx.annotation.DrawableRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DateRange
@@ -12,15 +13,27 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.ThumbUp
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.*
 
-sealed class NavigationItem(val label: String, val icon: ImageVector) {
 
-    object Home : NavigationItem("Home", Icons.Filled.Home)
-    object Slytherin : NavigationItem("Slytherin", Icons.Filled.Home)
-    object Gryffindor : NavigationItem("Gryffindor", Icons.Filled.Home)
-    object Ravenclaw : NavigationItem("Ravenclaw", Icons.Filled.Home)
-    object Hufflepuff : NavigationItem("Hufflepuff", Icons.Filled.Home)
+sealed class NavigationItem(
+    val label: String,
+    private val iconVector: ImageVector? = null,
+    @DrawableRes private val iconResId: Int? = null
+) {
+
+    val icon: ImageVector
+        @Composable get() = (iconResId?.let { resId ->
+            ImageVector.vectorResource(resId)
+        } ?: iconVector)!!
+
+    object Home : NavigationItem("All", iconResId = R.drawable.icon_harry_potter)
+    object Slytherin : NavigationItem("Slytherin", iconResId = R.drawable.icon_serpentard)
+    object Gryffindor : NavigationItem("Gryffindor", iconResId = R.drawable.icon_gryffondor)
+    object Ravenclaw : NavigationItem("Ravenclaw", iconResId = R.drawable.icon_serdaigle)
+    object Hufflepuff : NavigationItem("Hufflepuff", iconResId = R.drawable.icon_poufsouffle)
     object Menu : NavigationItem("Menu", Icons.Default.Menu)
     object DateRange : NavigationItem("Date", Icons.Filled.DateRange)
     object Share : NavigationItem("Partager", Icons.Filled.Share)
