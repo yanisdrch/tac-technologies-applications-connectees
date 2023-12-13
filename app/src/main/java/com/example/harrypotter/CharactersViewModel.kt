@@ -23,8 +23,24 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
     // les données reçues de l'API
     private val _characters: MutableState<List<Character>> = mutableStateOf(emptyList())
 
+    private val _slytherinCharacters: MutableState<List<Character>> = mutableStateOf(emptyList())
+
+    private val _gryffindorCharacters: MutableState<List<Character>> = mutableStateOf(emptyList())
+
+    private val _ravenclawCharacters: MutableState<List<Character>> = mutableStateOf(emptyList())
+
+    private val _hufflepuffCharacters: MutableState<List<Character>> = mutableStateOf(emptyList())
+
     // les données exposées à l'IHM
     val characters: State<List<Character>> = _characters
+
+    val slytherinCharacters: State<List<Character>> = _slytherinCharacters
+
+    val gryffindorCharacters: State<List<Character>> = _gryffindorCharacters
+
+    val ravenclawCharacters: State<List<Character>> = _ravenclawCharacters
+
+    val hufflepuffCharacters: State<List<Character>> = _hufflepuffCharacters
 
     // message d'erreur éventuel
     var errorMessage: String by mutableStateOf("")
@@ -47,8 +63,16 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
                     }
                 }
                 val charactersFromRoom = repository.getAllCharactersFromRoom()
+                val slytherinCharactersFromRoom = repository.getSlytherinCharactersFromRoom()
+                val gryffindorCharactersFromRoom = repository.getGryffindorCharactersFromRoom()
+                val ravenclawCharactersFromRoom = repository.getRavenclawCharactersFromRoom()
+                val hufflepuffCharactersFromRoom = repository.getHufflepuffCharactersFromRoom()
                 Log.d("CharactersViewModel", "Retrieved ${charactersFromRoom.size} characters from Room")
                 _characters.value = charactersFromRoom  // Update _characters with characters from Room
+                _slytherinCharacters.value = slytherinCharactersFromRoom
+                _gryffindorCharacters.value = gryffindorCharactersFromRoom
+                _ravenclawCharacters.value = ravenclawCharactersFromRoom
+                _hufflepuffCharacters.value = hufflepuffCharactersFromRoom
             } catch (e: Exception) {
                 Log.e("CharactersViewModel", "Error refreshing characters", e)
                 errorMessage = e.message.toString()

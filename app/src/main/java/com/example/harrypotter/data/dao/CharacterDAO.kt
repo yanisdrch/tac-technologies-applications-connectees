@@ -21,8 +21,22 @@ interface CharacterDAO {
     @Query("SELECT * FROM $CHARACTER_TABLE ORDER BY id DESC")
     fun getCharacters(): List<Character>
 
+    @Query("SELECT * FROM $CHARACTER_TABLE WHERE house = 'Slytherin' ORDER BY id DESC")
+    fun getSlytherinCharacters(): List<Character>
+
+    @Query("SELECT * FROM $CHARACTER_TABLE WHERE house = 'Gryffindor' ORDER BY id DESC")
+    fun getGryffindorCharacters(): List<Character>
+
+    @Query("SELECT * FROM $CHARACTER_TABLE WHERE house = 'Ravenclaw' ORDER BY id DESC")
+    fun getRavenclawCharacters(): List<Character>
+
+    @Query("SELECT * FROM $CHARACTER_TABLE WHERE house = 'Hufflepuff' ORDER BY id DESC")
+    fun getHufflepuffCharacters(): List<Character>
+
     @Query("SELECT * FROM $CHARACTER_TABLE WHERE id = :id")
     suspend fun getCharacter(id: Long): Character
+
+
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addCharacter(character: Character): Long
