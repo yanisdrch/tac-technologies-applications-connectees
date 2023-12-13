@@ -8,15 +8,16 @@ import com.example.harrypotter.Wand
 
 @Entity(tableName = CHARACTER_TABLE)
 data class Character(
+    /*
     @PrimaryKey(autoGenerate = true)
     val idPrim : Int,
-
+     */
      val actor: String,
      val alive: Boolean,
-     val alternateActors: List<String>,
-     val alternateNames: List<String>,
+     val alternateActors: List<String>? = emptyList(),
+     val alternateNames: List<String>? = emptyList(),
      val ancestry: String,
-     val dateOfBirth: String?,
+     val dateOfBirth: String? = null,
      val eyeColour: String,
      val gender: String,
      val hairColour: String,
@@ -28,7 +29,8 @@ data class Character(
     val species: String,
     val wand: Wand,
     val wizard: Boolean,
-    val yearOfBirth: Int?,
+    val yearOfBirth: Int? = null,
+    @PrimaryKey
     val id: String,
     val name: String
 

@@ -48,6 +48,7 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
                 }
                 val charactersFromRoom = repository.getAllCharactersFromRoom()
                 Log.d("CharactersViewModel", "Retrieved ${charactersFromRoom.size} characters from Room")
+                _characters.value = charactersFromRoom  // Update _characters with characters from Room
             } catch (e: Exception) {
                 Log.e("CharactersViewModel", "Error refreshing characters", e)
                 errorMessage = e.message.toString()
@@ -76,7 +77,6 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
             wand = Wand(wood = "", core = "", length = 0.0),
             wizard = false,
             yearOfBirth = null,
-            idPrim = 0,
             id = "",
             name = ""
         )
