@@ -60,18 +60,22 @@ fun Home(navController: NavHostController, vm : CharactersViewModel) {
                                 modifier = Modifier
                                     .padding(0.dp, 0.dp, 16.dp, 0.dp)
                             ) {
-                                val image = rememberAsyncImagePainter(model = character.image)
-                                Image(
-                                    painter = image,
-                                    contentDescription = "Character Image",
-                                    modifier = Modifier.size(50.dp)
-                                )
-                                Text(
-                                    character.name,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(start = 8.dp)
-                                )
+                                Row ( modifier = Modifier.fillMaxHeight(),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    val image = rememberAsyncImagePainter(model = character.image)
+                                    Image(
+                                        painter = image,
+                                        contentDescription = "Character Image",
+                                        modifier = Modifier.size(50.dp)
+                                    )
+                                    Text(
+                                        character.name,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.padding(start = 8.dp)
+                                    )
+                                }
                             }
                             Spacer(modifier = Modifier.width(16.dp))
                         }
@@ -88,34 +92,39 @@ fun Home(navController: NavHostController, vm : CharactersViewModel) {
 @Composable
 fun Slytherin(navController: NavHostController, vm : CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
-        Column(modifier = Modifier.padding(26.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
                 items(vm.slytherinCharacters.value) { character ->
                     Column {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(26.dp),
+                                .padding(16.dp),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
                                 modifier = Modifier
                                     .padding(0.dp, 0.dp, 16.dp, 0.dp)
                             ) {
-                                val image = rememberImagePainter(data = character.image)
-                                Image(
-                                    painter = image,
-                                    contentDescription = "Character Image",
-                                    modifier = Modifier.size(50.dp)
-                                )
-                                Text(
-                                    character.name,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(start = 8.dp)
-                                )
+                                Row ( modifier = Modifier.fillMaxHeight(),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    val image = rememberImagePainter(data = character.image)
+                                    Image(
+                                        painter = image,
+                                        contentDescription = "Character Image",
+                                        modifier = Modifier.size(50.dp)
+                                    )
+                                    Text(
+                                        character.name,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.padding(start = 8.dp)
+                                    )
+                                }
+
                             }
-                            Spacer(modifier = Modifier.width(26.dp))
+                            Spacer(modifier = Modifier.width(16.dp))
                         }
                         Divider()
                     }
@@ -131,34 +140,39 @@ fun Slytherin(navController: NavHostController, vm : CharactersViewModel) {
 @Composable
 fun Gryffindor(navController: NavHostController, vm : CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
-        Column(modifier = Modifier.padding(26.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
                 items(vm.gryffindorCharacters.value) { character ->
                     Column {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(26.dp),
+                                .padding(16.dp),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
                                 modifier = Modifier
                                     .padding(0.dp, 0.dp, 16.dp, 0.dp)
                             ) {
-                                val image = rememberImagePainter(data = character.image)
-                                Image(
-                                    painter = image,
-                                    contentDescription = "Character Image",
-                                    modifier = Modifier.size(50.dp)
-                                )
-                                Text(
-                                    character.name,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(start = 8.dp)
-                                )
+                                Row ( modifier = Modifier.fillMaxHeight(),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    val image = rememberImagePainter(data = character.image)
+                                    Image(
+                                        painter = image,
+                                        contentDescription = "Character Image",
+                                        modifier = Modifier.size(50.dp)
+                                    )
+                                    Text(
+                                        character.name,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.padding(start = 8.dp)
+                                    )
+                                }
+
                             }
-                            Spacer(modifier = Modifier.width(26.dp))
+                            Spacer(modifier = Modifier.width(16.dp))
                         }
                         Divider()
                     }
@@ -172,34 +186,39 @@ fun Gryffindor(navController: NavHostController, vm : CharactersViewModel) {
 @Composable
 fun Ravenclaw(navController: NavHostController, vm : CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
-        Column(modifier = Modifier.padding(26.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
                 items(vm.ravenclawCharacters.value) { character ->
                     Column {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(26.dp),
+                                .padding(16.dp),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
                                 modifier = Modifier
                                     .padding(0.dp, 0.dp, 16.dp, 0.dp)
                             ) {
-                                val image = rememberImagePainter(data = character.image)
-                                Image(
-                                    painter = image,
-                                    contentDescription = "Character Image",
-                                    modifier = Modifier.size(50.dp)
-                                )
-                                Text(
-                                    character.name,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(start = 8.dp)
-                                )
+                                Row ( modifier = Modifier.fillMaxHeight(),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    val image = rememberImagePainter(data = character.image)
+                                    Image(
+                                        painter = image,
+                                        contentDescription = "Character Image",
+                                        modifier = Modifier.size(50.dp)
+                                    )
+                                    Text(
+                                        character.name,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.padding(start = 8.dp)
+                                    )
+                                }
+
                             }
-                            Spacer(modifier = Modifier.width(26.dp))
+                            Spacer(modifier = Modifier.width(16.dp))
                         }
                         Divider()
                     }
@@ -214,34 +233,39 @@ fun Ravenclaw(navController: NavHostController, vm : CharactersViewModel) {
 @Composable
 fun Hufflepuff(navController: NavHostController, vm : CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
-        Column(modifier = Modifier.padding(26.dp)) {
+        Column(modifier = Modifier.padding(16.dp)) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
                 items(vm.hufflepuffCharacters.value) { character ->
                     Column {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(26.dp),
+                                .padding(16.dp),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
                                 modifier = Modifier
                                     .padding(0.dp, 0.dp, 16.dp, 0.dp)
                             ) {
-                                val image = rememberImagePainter(data = character.image)
-                                Image(
-                                    painter = image,
-                                    contentDescription = "Character Image",
-                                    modifier = Modifier.size(50.dp)
-                                )
-                                Text(
-                                    character.name,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.padding(start = 8.dp)
-                                )
+                                Row ( modifier = Modifier.fillMaxHeight(),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    val image = rememberImagePainter(data = character.image)
+                                    Image(
+                                        painter = image,
+                                        contentDescription = "Character Image",
+                                        modifier = Modifier.size(50.dp)
+                                    )
+                                    Text(
+                                        character.name,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.padding(start = 8.dp)
+                                    )
+                                }
+
                             }
-                            Spacer(modifier = Modifier.width(26.dp))
+                            Spacer(modifier = Modifier.width(16.dp))
                         }
                         Divider()
                     }
