@@ -44,7 +44,7 @@ import androidx.navigation.compose.rememberNavController
 import coil.compose.rememberAsyncImagePainter
 
 @Composable
-fun Home(navController: NavHostController, vm : CharactersViewModel) {
+fun All(navController: NavHostController, vm : CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
         Column(modifier = Modifier.padding(16.dp)) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {

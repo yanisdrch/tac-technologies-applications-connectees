@@ -101,7 +101,7 @@ class MainActivity : ComponentActivity() {
 }
 
 private fun prepareNavigationDrawerItems(): List<NavigationItem> = listOf(
-    NavigationItem.Home,
+    NavigationItem.All,
     NavigationItem.Favorite,
     NavigationItem.Settings
 )
@@ -113,7 +113,7 @@ private fun prepareNavigationDrawerItems(): List<NavigationItem> = listOf(
 fun CharactersView(
     vm: CharactersViewModel,
     modifier: Modifier = Modifier,
-    startDestination: String = "home",
+    startDestination: String = "all",
     shouldExitApp: Boolean,
     navController: NavHostController = rememberNavController(),
 ) {
@@ -174,7 +174,7 @@ fun CharactersView(
                                 drawerState.close()
                             }
                             when (item) {
-                                NavigationItem.Home -> navController.navigate("home")
+                                NavigationItem.All -> navController.navigate("all")
 
                                 NavigationItem.DateRange -> TODO()
                                 NavigationItem.Menu -> TODO()
@@ -186,14 +186,14 @@ fun CharactersView(
 
                                 NavigationItem.Favorite -> navController.navigate("favorite")
                                 {
-                                    popUpTo("home") {
+                                    popUpTo("all") {
                                         inclusive = true
                                     }
                                 }
 
                                 NavigationItem.Settings -> navController.navigate("settings")
                                 {
-                                    popUpTo("home") {
+                                    popUpTo("all") {
                                         inclusive = true
                                     }
                                 }
@@ -223,8 +223,8 @@ fun CharactersView(
                 navController = navController,
                 startDestination = startDestination
             ) {
-                composable("home") {
-                    Home(navController, vm)
+                composable("all") {
+                    All(navController, vm)
                 }
                 composable("favorite") {
                     Favorite(navController, vm)
@@ -295,7 +295,7 @@ fun MyBottomBar(contextForToast: Context, navController: NavHostController) {
 
     // liste des items de la barre
     val navigationItems = listOf(
-        NavigationItem.Home,
+        NavigationItem.All,
         NavigationItem.Slytherin,
         NavigationItem.Gryffindor,
         NavigationItem.Ravenclaw,
@@ -316,7 +316,7 @@ fun MyBottomBar(contextForToast: Context, navController: NavHostController) {
                 selected = currentDestination?.hierarchy?.any { it.route == item.label } == true,
                 onClick = {
                     navController.navigate(item.label) {
-                        popUpTo("home") {
+                        popUpTo("all") {
                             inclusive = true
                         }
                     }

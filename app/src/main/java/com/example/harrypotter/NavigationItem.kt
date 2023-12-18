@@ -29,7 +29,7 @@ sealed class NavigationItem(
             ImageVector.vectorResource(resId)
         } ?: iconVector)!!
 
-    object Home : NavigationItem("All", iconResId = R.drawable.icon_harry_potter)
+    object All : NavigationItem("All", iconResId = R.drawable.icon_harry_potter)
     object Slytherin : NavigationItem("Slytherin", iconResId = R.drawable.icon_serpentard)
     object Gryffindor : NavigationItem("Gryffindor", iconResId = R.drawable.icon_gryffondor)
     object Ravenclaw : NavigationItem("Ravenclaw", iconResId = R.drawable.icon_serdaigle)
