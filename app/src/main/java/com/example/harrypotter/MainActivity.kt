@@ -295,10 +295,10 @@ fun MyBottomBar(contextForToast: Context, navController: NavHostController) {
 
     // liste des items de la barre
     val navigationItems = listOf(
+        NavigationItem.Ravenclaw,
+        NavigationItem.Gryffindor,
         NavigationItem.All,
         NavigationItem.Slytherin,
-        NavigationItem.Gryffindor,
-        NavigationItem.Ravenclaw,
         NavigationItem.Hufflepuff
         )
 
