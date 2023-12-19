@@ -5,8 +5,11 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -57,6 +60,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -68,6 +72,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -244,7 +249,12 @@ fun CharactersView(
                 composable("hufflepuff") {
                     Hufflepuff(navController, vm)
                 }
-
+                // add composable for characterDetail given the id
+                composable("characterDetail/{id}") { backStackEntry ->
+                    val id = backStackEntry.arguments?.getString("id")
+                    vm.getCharacter(id!!)
+                    CharacterDetails(navController, vm)
+                }
             }
         }
     }
@@ -346,6 +356,33 @@ fun DateDialogScreen(dialogState: MutableState<Boolean>) {
                 )
             }
         )
+    }
+}
+
+@Composable
+fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
+    val character by vm.selectedCharacter.collectAsState(null)
+    val name = character?.name
+    val actor = character?.actor
+    val gender = character?.gender
+    val coroutineScope = rememberCoroutineScope()
+
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        if (character == null) {
+            // Show a loading spinner or some other placeholder
+        } else {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    text = "$name $actor $gender",
+                )
+                Button(onClick = { coroutineScope.launch {
+                    vm.addFavorite(character!!)
+                }
+                }) {
+                    Text(text = "Add to Favorites")
+                }
+            }
+        }
     }
 }
 

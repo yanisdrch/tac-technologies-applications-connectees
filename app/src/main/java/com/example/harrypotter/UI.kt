@@ -10,6 +10,7 @@ import coil.compose.rememberImagePainter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -53,7 +54,10 @@ fun All(navController: NavHostController, vm : CharactersViewModel) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
+                                .padding(16.dp)
+                                .clickable {
+                                    navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
@@ -99,7 +103,10 @@ fun Slytherin(navController: NavHostController, vm : CharactersViewModel) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
+                                .padding(16.dp)
+                                .clickable {
+                                    navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
@@ -147,7 +154,10 @@ fun Gryffindor(navController: NavHostController, vm : CharactersViewModel) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
+                                .padding(16.dp)
+                                .clickable {
+                                    navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
@@ -193,7 +203,10 @@ fun Ravenclaw(navController: NavHostController, vm : CharactersViewModel) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
+                                .padding(16.dp)
+                                .clickable {
+                                    navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
@@ -240,7 +253,10 @@ fun Hufflepuff(navController: NavHostController, vm : CharactersViewModel) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
+                                .padding(16.dp)
+                                .clickable {
+                                    navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
@@ -287,7 +303,10 @@ fun Favorite(navController: NavHostController, vm : CharactersViewModel) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(26.dp),
+                                .padding(26.dp)
+                                .clickable {
+                                    navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
