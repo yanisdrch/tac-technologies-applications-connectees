@@ -54,7 +54,8 @@ fun All(navController: NavHostController, vm : CharactersViewModel) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp).clickable {
+                                .padding(16.dp)
+                                .clickable {
                                     navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
                                 },
                             horizontalArrangement = Arrangement.SpaceBetween
@@ -102,7 +103,10 @@ fun Slytherin(navController: NavHostController, vm : CharactersViewModel) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
+                                .padding(16.dp)
+                                .clickable {
+                                    navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
@@ -150,7 +154,10 @@ fun Gryffindor(navController: NavHostController, vm : CharactersViewModel) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
+                                .padding(16.dp)
+                                .clickable {
+                                    navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
@@ -196,7 +203,10 @@ fun Ravenclaw(navController: NavHostController, vm : CharactersViewModel) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
+                                .padding(16.dp)
+                                .clickable {
+                                    navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
@@ -243,7 +253,10 @@ fun Hufflepuff(navController: NavHostController, vm : CharactersViewModel) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp),
+                                .padding(16.dp)
+                                .clickable {
+                                    navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(
@@ -290,7 +303,10 @@ fun Favorite(navController: NavHostController, vm : CharactersViewModel) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(26.dp),
+                                .padding(26.dp)
+                                .clickable {
+                                    navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
+                                },
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             Box(

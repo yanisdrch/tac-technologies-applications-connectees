@@ -8,7 +8,8 @@ import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.Column
-
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -59,6 +60,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -250,7 +252,7 @@ fun CharactersView(
                 // add composable for characterDetail given the id
                 composable("characterDetail/{id}") { backStackEntry ->
                     val id = backStackEntry.arguments?.getString("id")
-                    vm.getCharacter(id!!.toLong())
+                    vm.getCharacter(id!!)
                     CharacterDetails(navController, vm)
                 }
             }
@@ -360,12 +362,27 @@ fun DateDialogScreen(dialogState: MutableState<Boolean>) {
 @Composable
 fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
     val character by vm.selectedCharacter.collectAsState(null)
-    if (character == null) {
-        // Show a loading spinner or some other placeholder
-    } else {
-        Text(
-            text = "ok ça marche",
-        )
+    val name = character?.name
+    val actor = character?.actor
+    val gender = character?.gender
+    val coroutineScope = rememberCoroutineScope()
+
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        if (character == null) {
+            // Show a loading spinner or some other placeholder
+        } else {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    text = "$name $actor $gender",
+                )
+                Button(onClick = { coroutineScope.launch {
+                    vm.addFavorite(character!!)
+                }
+                }) {
+                    Text(text = "Add to Favorites")
+                }
+            }
+        }
     }
 }
 

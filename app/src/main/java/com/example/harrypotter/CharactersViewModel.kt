@@ -148,7 +148,7 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
         }
     }*/
 
-    fun getCharacter(characterId: Long) {
+    fun getCharacter(characterId: String) {
         viewModelScope.launch {
             _selectedCharacter.emit(repository.getCharacterFromRoom(characterId))
         }
@@ -157,6 +157,12 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
     suspend fun addCharacter(character: com.example.harrypotter.data.model.Character): Long {
         idCharacter.value = repository.addCharacterToRoom(character)
         refreshCharacters() // Mise à jour manuelle des données car on n'a plus de Flow
+        return idCharacter.value
+    }
+
+    suspend fun addFavorite(character: com.example.harrypotter.data.model.Character): Long {
+        idCharacter.value = repository.addFavoriteToRoom(character)
+        refreshFavoriteCharacters() // Mise à jour manuelle des données car on n'a plus de Flow
         return idCharacter.value
     }
 
@@ -174,6 +180,8 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
             name = name
         )
     }
+
+
 
 
 
