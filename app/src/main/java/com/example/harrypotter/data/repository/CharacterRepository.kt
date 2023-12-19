@@ -44,13 +44,14 @@ class CharacterRepository(private val characterDao: CharacterDAO) {
         }
     }
 
-    suspend fun getCharacterFromRoom(id: Long): Character {
+    suspend fun getCharacterFromRoom(id: String): Character {
         return characterDao.getCharacter(id)
     }
 
     suspend fun getFavoriteCharactersFromRoom(): List<Character> {
         return withContext(Dispatchers.IO) {
             //add manually some characters to favorites
+            /*
             characterDao.addFavorite(
                 Favorite(
                     actor = "Daniel Radcliffe",
@@ -67,11 +68,11 @@ class CharacterRepository(private val characterDao: CharacterDAO) {
                     species = "human",
                     wand = Wand("phoenix tail feather", null, 	"holly"),
                     wizard = true,
-                    id = "1",
+                    id = "9e3f7ce4-b9a7-4244-b709-dae5c1f1d4a8",
                     name = "Harry Potter"
                     // fill in other parameters as needed
                 )
-            )
+            )*/
             characterDao.getFavoriteCharacters()
         }
     }
@@ -86,5 +87,34 @@ class CharacterRepository(private val characterDao: CharacterDAO) {
 
     suspend fun deleteCharacterFromRoom(character: Character) {
         return characterDao.deleteCharacter(character)
+    }
+
+    suspend fun addFavoriteToRoom(character: Character): Long {
+        return characterDao.addFavorite(character.toFavorite())
+    }
+
+    fun Character.toFavorite(): Favorite {
+        return Favorite(
+            actor = this.actor,
+            alive = this.alive,
+            alternateActors = this.alternateActors,
+            alternateNames = this.alternateNames,
+            ancestry = this.ancestry,
+            dateOfBirth = this.dateOfBirth,
+            eyeColour = this.eyeColour,
+            gender = this.gender,
+            hairColour = this.hairColour,
+            hogwartsStaff = this.hogwartsStaff,
+            hogwartsStudent = this.hogwartsStudent,
+            house = this.house,
+            image = this.image,
+            patronus = this.patronus,
+            species = this.species,
+            wand = this.wand,
+            wizard = this.wizard,
+            yearOfBirth = this.yearOfBirth,
+            id = this.id,
+            name = this.name
+        )
     }
 }

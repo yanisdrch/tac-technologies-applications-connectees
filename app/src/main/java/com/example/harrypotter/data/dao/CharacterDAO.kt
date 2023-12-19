@@ -33,7 +33,7 @@ interface CharacterDAO {
     fun getHufflepuffCharacters(): List<Character>
 
     @Query("SELECT * FROM $CHARACTER_TABLE WHERE id = :id")
-    suspend fun getCharacter(id: Long): Character
+    suspend fun getCharacter(id: String): Character
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun addComment(favorite: Favorite)
