@@ -3,6 +3,7 @@ package com.example.harrypotter
 import android.util.Log
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
+import kotlinx.coroutines.flow.asStateFlow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -12,6 +13,8 @@ import androidx.lifecycle.viewModelScope
 import com.example.harrypotter.data.repository.CharacterRepository
 import com.example.harrypotter.data.model.Character
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -22,6 +25,8 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
 
     // les données reçues de l'API
     private val _characters: MutableState<List<Character>> = mutableStateOf(emptyList())
+
+    private val _selectedCharacter = MutableStateFlow<Character?>(null)
 
     private val _slytherinCharacters: MutableState<List<Character>> = mutableStateOf(emptyList())
 
@@ -35,6 +40,8 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
 
     // les données exposées à l'IHM
     val characters: State<List<Character>> = _characters
+
+    val selectedCharacter: StateFlow<Character?> get() = _selectedCharacter.asStateFlow()
 
     val slytherinCharacters: State<List<Character>> = _slytherinCharacters
 
@@ -141,8 +148,10 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
         }
     }*/
 
-    suspend fun getCharacter(characterId: Long): Character {
-        return repository.getCharacterFromRoom(characterId)
+    fun getCharacter(characterId: Long) {
+        viewModelScope.launch {
+            _selectedCharacter.emit(repository.getCharacterFromRoom(characterId))
+        }
     }
 
     suspend fun addCharacter(character: com.example.harrypotter.data.model.Character): Long {

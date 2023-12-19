@@ -5,8 +5,10 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
+import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.Column
+
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -68,6 +70,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
@@ -244,7 +247,12 @@ fun CharactersView(
                 composable("hufflepuff") {
                     Hufflepuff(navController, vm)
                 }
-
+                // add composable for characterDetail given the id
+                composable("characterDetail/{id}") { backStackEntry ->
+                    val id = backStackEntry.arguments?.getString("id")
+                    vm.getCharacter(id!!.toLong())
+                    CharacterDetails(navController, vm)
+                }
             }
         }
     }
@@ -345,6 +353,18 @@ fun DateDialogScreen(dialogState: MutableState<Boolean>) {
                     onClick = { dialogState.value = false }
                 )
             }
+        )
+    }
+}
+
+@Composable
+fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
+    val character by vm.selectedCharacter.collectAsState(null)
+    if (character == null) {
+        // Show a loading spinner or some other placeholder
+    } else {
+        Text(
+            text = "ok ça marche",
         )
     }
 }
