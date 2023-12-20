@@ -2,6 +2,7 @@
 
 package com.example.harrypotter
 
+import android.util.Log
 import coil.compose.rememberImagePainter
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -49,9 +50,15 @@ import androidx.compose.ui.graphics.painter.Painter
 import com.example.harrypotter.data.model.Character
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.launch
 
 @Composable
@@ -70,7 +77,7 @@ fun All(navController: NavHostController, vm : CharactersViewModel) {
                         textSupportingColor = Color.LightGray,
                         navController = navController,
                         viewModel = vm,
-                        addTrailingContent = true,
+                        isNotFavoritePage = true,
                     )
                 }
             }
@@ -79,10 +86,11 @@ fun All(navController: NavHostController, vm : CharactersViewModel) {
         Text(vm.errorMessage)
     }
 }
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CharacterItemViewList(
     image: Painter,
-    addTrailingContent : Boolean,
+    isNotFavoritePage : Boolean,
     //onFollowButtonClick: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     textHeadColor: Color,
@@ -99,16 +107,18 @@ fun CharacterItemViewList(
             modifier = Modifier.size(90.dp).clip(RoundedCornerShape(10.dp))
         )},
         headlineText = { Box {
-            Text(
-                text = character.name,
-                style = TextStyle(
-                    fontSize = 18.sp,
-                    fontFamily = FontFamily.Serif,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.Black
-                ),
-                modifier = Modifier.offset(x = 1.dp, y = 1.dp)
-            )
+            if (isNotFavoritePage) {
+                Text(
+                    text = character.name,
+                    style = TextStyle(
+                        fontSize = 18.sp,
+                        fontFamily = FontFamily.Serif,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.Black
+                    ),
+                    modifier = Modifier.offset(x = 1.dp, y = 1.dp)
+                )
+            }
             Text(
                 text = character.name,
                 style = TextStyle(
@@ -120,16 +130,18 @@ fun CharacterItemViewList(
             )
         }},
         supportingText = { Box {
-            Text(
-                text = character.actor,
-                style = TextStyle(
-                    fontSize = 12.sp,
-                    fontFamily = FontFamily.Serif,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.Black
-                ),
-                modifier = Modifier.offset(x = 1.dp, y = 1.dp)
-            )
+            if (isNotFavoritePage) {
+                Text(
+                    text = character.actor,
+                    style = TextStyle(
+                        fontSize = 12.sp,
+                        fontFamily = FontFamily.Serif,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.Black
+                    ),
+                    modifier = Modifier.offset(x = 1.dp, y = 1.dp)
+                )
+            }
             Text(
                 text = character.actor,
                 style = TextStyle(
@@ -141,15 +153,23 @@ fun CharacterItemViewList(
             )
         } },
         trailingContent = {
-            if (addTrailingContent) {
+            if (isNotFavoritePage) {
+                var color by remember { mutableStateOf(Color.White) }
+                LaunchedEffect(key1 = character) {
+                    val favoriteCharacters = viewModel.getFavoriteCharacter()
+                    if (character in favoriteCharacters){
+                        color = Color.Red
+                    }
+                }
                 IconButton(
                     onClick = {
                         coroutineScope.launch {
                             viewModel.addFavorite(character!!)
+                            color = Color.Red
                         }
                     }
                 ) {
-                    Icon(imageVector = Icons.Filled.Favorite, contentDescription = null, tint = Color.White)
+                    Icon(imageVector = Icons.Filled.Favorite, contentDescription = null, tint = color)
                 }
             }
         },
@@ -177,7 +197,7 @@ fun Slytherin(navController: NavHostController, vm : CharactersViewModel) {
                         textSupportingColor = Color.LightGray,
                         navController = navController,
                         viewModel = vm,
-                        addTrailingContent = true,
+                        isNotFavoritePage = true,
                     )
                 }
             }
@@ -203,7 +223,7 @@ fun Gryffindor(navController: NavHostController, vm : CharactersViewModel) {
                         textSupportingColor = Color.LightGray,
                         navController = navController,
                         viewModel = vm,
-                        addTrailingContent = true,
+                        isNotFavoritePage = true,
                     )
                 }
             }
@@ -228,7 +248,7 @@ fun Ravenclaw(navController: NavHostController, vm : CharactersViewModel) {
                         textSupportingColor = Color.LightGray,
                         navController = navController,
                         viewModel = vm,
-                        addTrailingContent = true,
+                        isNotFavoritePage = true,
                     )
                 }
             }
@@ -254,7 +274,7 @@ fun Hufflepuff(navController: NavHostController, vm : CharactersViewModel) {
                         textSupportingColor = Color.LightGray,
                         navController = navController,
                         viewModel = vm,
-                        addTrailingContent = true,
+                        isNotFavoritePage = true,
                     )
                 }
             }
@@ -280,7 +300,7 @@ fun Favorite(navController: NavHostController, vm : CharactersViewModel) {
                         textSupportingColor = Color.DarkGray,
                         navController = navController,
                         viewModel = vm,
-                        addTrailingContent = false,
+                        isNotFavoritePage = false,
                     )
                 }
             }

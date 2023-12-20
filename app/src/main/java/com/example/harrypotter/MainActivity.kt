@@ -68,8 +68,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.navigation.NavController
@@ -265,7 +269,7 @@ fun CharactersView(
 @Composable
 fun MyTopAppBar(context: Context, dialogState: MutableState<Boolean>, onNavIconClick: () -> Unit) {
     TopAppBar(
-        title = { Text(text = "Simple TopAppBar") },
+        title = { Text(text = "Harry Potter", style = TextStyle(fontSize = 44.sp, fontFamily = FontFamily(Font(resId = R.font.harryp_font)))) },
         modifier = Modifier,
         navigationIcon = {
             IconButton(

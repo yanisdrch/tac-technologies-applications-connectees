@@ -166,6 +166,10 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
         return idCharacter.value
     }
 
+    suspend fun getFavoriteCharacter(): List<Character> {
+        return repository.getFavoriteCharactersFromRoom()
+    }
+
     fun updateCharacter(character: Character) = viewModelScope.launch {
         repository.updateCharacterInRoom(character)
     }
