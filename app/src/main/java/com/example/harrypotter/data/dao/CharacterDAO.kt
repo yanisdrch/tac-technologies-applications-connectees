@@ -8,8 +8,10 @@ import androidx.room.Query
 import androidx.room.Update
 import com.example.harrypotter.Utils.Companion.CHARACTER_TABLE
 import com.example.harrypotter.Utils.Companion.FAVORITE_TABLE
+import com.example.harrypotter.Utils.Companion.LIKE_TABLE
 import com.example.harrypotter.data.model.Character
 import com.example.harrypotter.data.model.Favorite
+import com.example.harrypotter.data.model.Like
 import com.example.harrypotter.data.repository.Characters
 import kotlinx.coroutines.flow.Flow
 
@@ -40,19 +42,24 @@ interface CharacterDAO {
 
     @Query("DELETE FROM $FAVORITE_TABLE")
     fun deleteAllFavorites()
-
+    @Query("DELETE FROM $LIKE_TABLE")
+    fun deleteAllLike()
     @Query("SELECT * FROM $FAVORITE_TABLE")
     suspend fun getFavoriteCharacters(): List<Character>
+    @Query("SELECT * FROM $LIKE_TABLE")
+    suspend fun getLikeCharacters(): List<Character>
 
     @Query("DELETE FROM $FAVORITE_TABLE WHERE id = :id")
     suspend fun deleteFavorite(id: Long)
-
+    @Query("DELETE FROM $LIKE_TABLE WHERE id = :id")
+    suspend fun deleteLike(id: Long)
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addCharacter(character: Character): Long
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addFavorite(favorite: Favorite): Long
-
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun addLike(like: Like): Long
     @Update
     suspend fun updateCharacter(character: Character)
 

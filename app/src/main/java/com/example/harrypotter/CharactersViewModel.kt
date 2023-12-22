@@ -37,6 +37,7 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
     private val _hufflepuffCharacters: MutableState<List<Character>> = mutableStateOf(emptyList())
 
     private val _favoriteCharacters: MutableState<List<Character>> = mutableStateOf(emptyList())
+    private val _likeCharacters: MutableState<List<Character>> = mutableStateOf(emptyList())
 
     // les données exposées à l'IHM
     val characters: State<List<Character>> = _characters
@@ -105,6 +106,19 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
             }
         }
     }
+    fun refreshLikeCharacters () {
+        viewModelScope.launch {
+            try {
+                val likeCharactersFromRoom = repository.getLikeCharactersFromRoom()
+                Log.d("CharactersViewModel", "Retrieved ${likeCharactersFromRoom.size} favorite characters from Room")
+                _likeCharacters.value = likeCharactersFromRoom  // Update _characters with characters from Room
+
+            } catch (e: Exception) {
+                Log.e("CharactersViewModel", "Error refreshing like characters", e)
+                errorMessage = e.message.toString()
+            }
+        }
+    }
 
     // un character (utilisé pour add, update....)
     var character by mutableStateOf(
@@ -165,11 +179,18 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
         refreshFavoriteCharacters() // Mise à jour manuelle des données car on n'a plus de Flow
         return idCharacter.value
     }
+    suspend fun addLike(character: com.example.harrypotter.data.model.Character): Long {
+        idCharacter.value = repository.addLikeToRoom(character)
+        refreshLikeCharacters() // Mise à jour manuelle des données car on n'a plus de Flow
+        return idCharacter.value
+    }
 
     suspend fun getFavoriteCharacter(): List<Character> {
         return repository.getFavoriteCharactersFromRoom()
     }
-
+    suspend fun getLikeCharacter(): List<Character> {
+        return repository.getLikeCharactersFromRoom()
+    }
     fun updateCharacter(character: Character) = viewModelScope.launch {
         repository.updateCharacterInRoom(character)
     }

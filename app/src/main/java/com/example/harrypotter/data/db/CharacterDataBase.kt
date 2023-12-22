@@ -11,13 +11,14 @@ import com.example.harrypotter.Utils.Companion.CHARACTER_DATABASE
 import com.example.harrypotter.data.dao.CharacterDAO
 import com.example.harrypotter.data.model.Character
 import com.example.harrypotter.data.model.Favorite
+import com.example.harrypotter.data.model.Like
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import com.example.harrypotter.utils.Converters
 
 
-@Database(entities = [Character::class, Favorite::class], version = 1)
+@Database(entities = [Character::class, Favorite::class, Like::class], version = 1)
 @TypeConverters(Converters::class)
 abstract class CharacterDataBase : RoomDatabase() {
     abstract fun characterDao(): CharacterDAO

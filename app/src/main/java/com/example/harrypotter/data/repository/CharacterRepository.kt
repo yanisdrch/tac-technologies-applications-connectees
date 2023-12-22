@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 import com.example.harrypotter.Wand
+import com.example.harrypotter.data.model.Like
 
 // permet de définir un nouveau type sans créer une classe de données car juste une liste à gérer
 typealias Characters = List<Character>
@@ -77,6 +78,11 @@ class CharacterRepository(private val characterDao: CharacterDAO) {
         }
     }
 
+    suspend fun getLikeCharactersFromRoom(): List<Character> {
+        return withContext(Dispatchers.IO) {
+            characterDao.getLikeCharacters()
+        }
+    }
     suspend fun addCharacterToRoom(character: Character): Long {
         return characterDao.addCharacter(character)
     }
@@ -93,8 +99,37 @@ class CharacterRepository(private val characterDao: CharacterDAO) {
         return characterDao.addFavorite(character.toFavorite())
     }
 
+    suspend fun addLikeToRoom(character: Character): Long {
+        return characterDao.addLike(character.toLike())
+    }
+
     fun Character.toFavorite(): Favorite {
         return Favorite(
+            actor = this.actor,
+            alive = this.alive,
+            alternateActors = this.alternateActors,
+            alternateNames = this.alternateNames,
+            ancestry = this.ancestry,
+            dateOfBirth = this.dateOfBirth,
+            eyeColour = this.eyeColour,
+            gender = this.gender,
+            hairColour = this.hairColour,
+            hogwartsStaff = this.hogwartsStaff,
+            hogwartsStudent = this.hogwartsStudent,
+            house = this.house,
+            image = this.image,
+            patronus = this.patronus,
+            species = this.species,
+            wand = this.wand,
+            wizard = this.wizard,
+            yearOfBirth = this.yearOfBirth,
+            id = this.id,
+            name = this.name
+        )
+    }
+
+    fun Character.toLike(): Like {
+        return Like(
             actor = this.actor,
             alive = this.alive,
             alternateActors = this.alternateActors,

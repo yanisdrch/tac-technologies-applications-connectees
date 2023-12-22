@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material3.Divider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
@@ -105,7 +106,9 @@ fun CharacterItemViewList(
         leadingContent = { Image(
             painter = image,
             contentDescription = character.name,
-            modifier = Modifier.size(90.dp).clip(RoundedCornerShape(10.dp))
+            modifier = Modifier
+                .size(90.dp)
+                .clip(RoundedCornerShape(10.dp))
         )},
         headlineText = { Box {
             if (isNotFavoritePage) {
@@ -133,9 +136,8 @@ fun CharacterItemViewList(
                 Text(
                     text = character.actor,
                     style = TextStyle(
-                        fontSize = 12.sp,
-                        fontFamily = FontFamily.Serif,
-                        fontWeight = FontWeight.Bold,
+                        fontSize = 18.sp,
+                        fontFamily = FontFamily(Font(resId = R.font.harryp_font)),
                         color = Color.Black
                     ),
                     modifier = Modifier.offset(x = 1.dp, y = 1.dp)
@@ -144,40 +146,62 @@ fun CharacterItemViewList(
             Text(
                 text = character.actor,
                 style = TextStyle(
-                    fontSize = 12.sp,
-                    fontFamily = FontFamily.Serif,
-                    fontWeight = FontWeight.Bold,
+                    fontSize = 18.sp,
+                    fontFamily = FontFamily(Font(resId = R.font.harryp_font)),
                     color = textSupportingColor
                 )
             )
         } },
         trailingContent = {
             if (isNotFavoritePage) {
-                var color by remember { mutableStateOf(Color.White) }
+                var colorFav by remember { mutableStateOf(Color.White) }
+                var colorLike by remember { mutableStateOf(Color.White) }
                 LaunchedEffect(key1 = character) {
                     val favoriteCharacters = viewModel.getFavoriteCharacter()
+                    val likeCharacters = viewModel.getLikeCharacter()
                     if (character in favoriteCharacters){
-                        color = Color.Red
+                        colorFav = Color.Red
+                    }
+                    if (character in likeCharacters){
+                        colorLike = Color.Blue
                     }
                 }
-                IconButton(
-                    onClick = {
-                        coroutineScope.launch {
-                            viewModel.addFavorite(character!!)
-                            color = Color.Red
+                Row(modifier = Modifier.padding(0.dp)){
+                    IconButton(
+                        modifier = Modifier.size(24.dp),
+                        onClick = {
+                            coroutineScope.launch {
+                                viewModel.addLike(character!!)
+                                colorLike = Color.Blue
+                            }
                         }
+                    ) {
+                        Icon(imageVector = Icons.Filled.ThumbUp, contentDescription = null, tint = colorLike)
                     }
-                ) {
-                    Icon(imageVector = Icons.Filled.Favorite, contentDescription = null, tint = color)
+                    Spacer(modifier = Modifier.padding(5.dp))
+                    IconButton(
+                        modifier = Modifier.size(24.dp),
+                        onClick = {
+                            coroutineScope.launch {
+                                viewModel.addFavorite(character!!)
+                                colorFav = Color.Red
+                            }
+                        }
+                    ) {
+                        Icon(imageVector = Icons.Filled.Favorite, contentDescription = null, tint = colorFav)
+                    }
                 }
+
             }
         },
         colors = ListItemDefaults.colors(
             containerColor = Color.Transparent,
         ),
-        modifier = modifier.fillMaxWidth().clickable {
-            navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
-        }
+        modifier = modifier
+            .fillMaxWidth()
+            .clickable {
+                navController.navigate("characterDetail/${character.id}") // Navigate to a new screen
+            }
     )
 }
 @Composable
