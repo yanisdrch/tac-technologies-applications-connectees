@@ -56,6 +56,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.viewModelScope
@@ -111,9 +112,8 @@ fun CharacterItemViewList(
                 Text(
                     text = character.name,
                     style = TextStyle(
-                        fontSize = 18.sp,
-                        fontFamily = FontFamily.Serif,
-                        fontWeight = FontWeight.Bold,
+                        fontSize = 30.sp,
+                        fontFamily = FontFamily(Font(resId = R.font.harryp_font)),
                         color = Color.Black
                     ),
                     modifier = Modifier.offset(x = 1.dp, y = 1.dp)
@@ -122,9 +122,8 @@ fun CharacterItemViewList(
             Text(
                 text = character.name,
                 style = TextStyle(
-                    fontSize = 18.sp,
-                    fontFamily = FontFamily.Serif,
-                    fontWeight = FontWeight.Bold,
+                    fontSize = 30.sp,
+                    fontFamily = FontFamily(Font(resId = R.font.harryp_font)),
                     color = textHeadColor
                 )
             )
