@@ -36,10 +36,14 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.ArrowBack
@@ -88,6 +92,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import coil.compose.rememberImagePainter
 import com.example.harrypotter.ui.theme.HarrypotterTheme
 import kotlinx.coroutines.launch
 import com.example.harrypotter.data.model.Character
@@ -373,12 +378,18 @@ fun DateDialogScreen(dialogState: MutableState<Boolean>) {
 @Composable
 fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
     val character by vm.selectedCharacter.collectAsState(null)
-    val name = character?.name
-    val actor = character?.actor
-    val gender = character?.gender
     val coroutineScope = rememberCoroutineScope()
     var colorFav by remember { mutableStateOf(Color.White) }
     var colorLike by remember { mutableStateOf(Color.White) }
+
+    LaunchedEffect(character) {
+        coroutineScope.launch {
+            if (character != null) {
+                colorFav = if (vm.isFavorite(character!!)) Color.Red else Color.White
+                colorLike = if (vm.isLiked(character!!)) Color.Blue else Color.White
+            }
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -396,6 +407,7 @@ fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
+                        .background(Color.Black)
                         .padding(paddingValues), // Apply the padding here
                     contentAlignment = Alignment.Center
                 ) {
@@ -403,21 +415,15 @@ fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
                     CircularProgressIndicator() // Show a loading spinner
                 } else {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(
-                            text = name ?: "",
-                            //style = MaterialTheme.typography.h4,
-                            modifier = Modifier.padding(8.dp)
-                        )
-                        Text(
-                            text = "Actor: $actor",
-                            //style = MaterialTheme.typography.body1,
-                            modifier = Modifier.padding(8.dp)
-                        )
-                        Text(
-                            text = "Gender: $gender",
-                            //style = MaterialTheme.typography.body1,
-                            modifier = Modifier.padding(8.dp)
-                        )
+                        // Add the character image
+                        character?.image?.let { imageUrl ->
+                            Image(
+                                painter = rememberImagePainter(data = imageUrl),
+                                contentDescription = "Character Image",
+                                modifier = Modifier.size(200.dp)
+                            )
+                        }
+
                         Row {
                             IconButton(
                                 onClick = {
@@ -432,7 +438,12 @@ fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
                                     }
                                 }
                             ) {
-                                Icon(imageVector = Icons.Filled.Favorite, contentDescription = null, tint = colorFav)
+                                Icon(
+                                    imageVector = Icons.Filled.Favorite,
+                                    contentDescription = null,
+                                    //if isFavorite(character!!) Color.Red else Color.White
+                                    tint = colorFav
+                                )
                             }
                             IconButton(
                                 onClick = {
@@ -450,6 +461,66 @@ fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
                                 Icon(imageVector = Icons.Filled.ThumbUp, contentDescription = null, tint = colorLike)
                             }
                         }
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .verticalScroll(rememberScrollState())
+                        ) {
+                            Text(
+                                text = "Species: ${character?.name ?: "unknown"}",
+                                color = Color.White,
+                                modifier = Modifier.padding(8.dp)
+                            )
+                            Text(
+                                text = "Species: ${character?.actor ?: "unknown"}",
+                                color = Color.White,
+                                modifier = Modifier.padding(8.dp)
+                            )
+                            Text(
+                                text = "Species: ${character?.gender ?: "unknown"}",
+                                color = Color.White,
+                                modifier = Modifier.padding(8.dp)
+                            )
+                            Text(
+                                text = "Species: ${character?.species ?: "unknown"}",
+                                color = Color.White,
+                                modifier = Modifier.padding(8.dp)
+                            )
+                            Text(
+                                text = "House: ${character?.house ?: "unknown"}",
+                                color = Color.White,
+                                modifier = Modifier.padding(8.dp)
+                            )
+                            Text(
+                                text = "Date of Birth: ${character?.dateOfBirth ?: "unknown"}",
+                                color = Color.White,
+                                modifier = Modifier.padding(8.dp)
+                            )
+                            Text(
+                                text = "Ancestry: ${character?.ancestry ?: "unknown"}",
+                                color = Color.White,
+                                modifier = Modifier.padding(8.dp)
+                            )
+                            Text(
+                                text = "Eye Colour: ${character?.eyeColour ?: "unknown"}",
+                                color = Color.White,
+                                modifier = Modifier.padding(8.dp)
+                            )
+                            Text(
+                                text = "Hair Colour: ${character?.hairColour ?: "unknown"}",
+                                color = Color.White,
+                                modifier = Modifier.padding(8.dp)
+                            )
+                            Text(
+                                text = "Alive: ${character?.alive ?: "unknown"}",
+                                color = Color.White,
+                                modifier = Modifier.padding(8.dp)
+                            )
+
+                        }
+
+                        // Add the Like and Favorite buttons
+
                     }
                 }
             }
