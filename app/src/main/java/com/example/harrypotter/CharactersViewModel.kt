@@ -179,6 +179,23 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
         refreshFavoriteCharacters() // Mise à jour manuelle des données car on n'a plus de Flow
         return idCharacter.value
     }
+
+    suspend fun deleteFavorite(character: com.example.harrypotter.data.model.Character) {
+        repository.deleteFavoriteFromRoom(character)
+        refreshFavoriteCharacters() // Mise à jour manuelle des données car on n'a plus de Flow
+
+    }
+suspend fun isLiked(character: com.example.harrypotter.data.model.Character): Boolean {
+        return repository.isLiked(character)
+    }
+    suspend fun isFavorite(character: com.example.harrypotter.data.model.Character): Boolean {
+        return repository.isFavorite(character)
+    }
+    suspend fun removeLike(character: com.example.harrypotter.data.model.Character) {
+        repository.deleteLikeFromRoom(character)
+        refreshLikeCharacters() // Mise à jour manuelle des données car on n'a plus de Flow
+    }
+
     suspend fun addLike(character: com.example.harrypotter.data.model.Character): Long {
         idCharacter.value = repository.addLikeToRoom(character)
         refreshLikeCharacters() // Mise à jour manuelle des données car on n'a plus de Flow

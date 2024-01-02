@@ -171,8 +171,13 @@ fun CharacterItemViewList(
                         modifier = Modifier.size(24.dp),
                         onClick = {
                             coroutineScope.launch {
-                                viewModel.addLike(character!!)
-                                colorLike = Color.Blue
+                                if (viewModel.isLiked(character!!)) {
+                                    viewModel.removeLike(character!!)
+                                    colorLike = Color.White
+                                } else {
+                                    viewModel.addLike(character!!)
+                                    colorLike = Color.Blue
+                                }
                             }
                         }
                     ) {
@@ -183,8 +188,13 @@ fun CharacterItemViewList(
                         modifier = Modifier.size(24.dp),
                         onClick = {
                             coroutineScope.launch {
-                                viewModel.addFavorite(character!!)
-                                colorFav = Color.Red
+                                if (viewModel.isFavorite(character!!)) {
+                                    viewModel.deleteFavorite(character!!)
+                                    colorFav = Color.White
+                                } else {
+                                    viewModel.addFavorite(character!!)
+                                    colorFav = Color.Red
+                                }
                             }
                         }
                     ) {

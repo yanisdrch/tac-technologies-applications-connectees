@@ -48,11 +48,16 @@ interface CharacterDAO {
     suspend fun getFavoriteCharacters(): List<Character>
     @Query("SELECT * FROM $LIKE_TABLE")
     suspend fun getLikeCharacters(): List<Character>
-
+    //verify is a character is in the favorite table
+    @Query("SELECT EXISTS(SELECT * FROM $FAVORITE_TABLE WHERE id = :id)")
+    suspend fun isFavorite(id: String): Boolean
+    //verify is a character is in the like table
+    @Query("SELECT EXISTS(SELECT * FROM $LIKE_TABLE WHERE id = :id)")
+    suspend fun isLike(id: String): Boolean
     @Query("DELETE FROM $FAVORITE_TABLE WHERE id = :id")
-    suspend fun deleteFavorite(id: Long)
+    suspend fun deleteFavorite(id: String)
     @Query("DELETE FROM $LIKE_TABLE WHERE id = :id")
-    suspend fun deleteLike(id: Long)
+    suspend fun deleteLike(id: String)
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addCharacter(character: Character): Long
 

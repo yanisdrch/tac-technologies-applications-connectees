@@ -95,8 +95,24 @@ class CharacterRepository(private val characterDao: CharacterDAO) {
         return characterDao.deleteCharacter(character)
     }
 
+    suspend fun isFavorite(character: Character): Boolean {
+        return characterDao.isFavorite(character.id)
+    }
+
+
+    suspend fun deleteLikeFromRoom(character: Character) {
+        return characterDao.deleteLike(character.id)
+    }
+    suspend fun isLiked(character: Character): Boolean {
+        return characterDao.isLike(character.id)
+    }
+
     suspend fun addFavoriteToRoom(character: Character): Long {
         return characterDao.addFavorite(character.toFavorite())
+    }
+
+    suspend fun deleteFavoriteFromRoom(character: Character) {
+        return characterDao.deleteFavorite(character.id)
     }
 
     suspend fun addLikeToRoom(character: Character): Long {

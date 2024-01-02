@@ -2,8 +2,11 @@ package com.example.harrypotter
 
 import android.os.Bundle
 import android.util.Log
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.ThumbUp
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.ui.graphics.Color
 import androidx.activity.viewModels
 import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.lazy.items
@@ -39,7 +42,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FabPosition
@@ -364,7 +369,7 @@ fun DateDialogScreen(dialogState: MutableState<Boolean>) {
         )
     }
 }
-
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
     val character by vm.selectedCharacter.collectAsState(null)
@@ -372,24 +377,84 @@ fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
     val actor = character?.actor
     val gender = character?.gender
     val coroutineScope = rememberCoroutineScope()
+    var colorFav by remember { mutableStateOf(Color.White) }
+    var colorLike by remember { mutableStateOf(Color.White) }
 
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        if (character == null) {
-            // Show a loading spinner or some other placeholder
-        } else {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(
-                    text = "$name $actor $gender",
-                )
-                Button(onClick = { coroutineScope.launch {
-                    vm.addFavorite(character!!)
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(text = "Character Details") },
+                navigationIcon = {
+                    IconButton(onClick = { navController.popBackStack() }) {
+                        Icon(imageVector = Icons.Filled.ArrowBack, contentDescription = "Back")
+                    }
                 }
-                }) {
-                    Text(text = "Add to Favorites")
+            )
+        },
+
+            content = { paddingValues ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues), // Apply the padding here
+                    contentAlignment = Alignment.Center
+                ) {
+                if (character == null) {
+                    CircularProgressIndicator() // Show a loading spinner
+                } else {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = name ?: "",
+                            //style = MaterialTheme.typography.h4,
+                            modifier = Modifier.padding(8.dp)
+                        )
+                        Text(
+                            text = "Actor: $actor",
+                            //style = MaterialTheme.typography.body1,
+                            modifier = Modifier.padding(8.dp)
+                        )
+                        Text(
+                            text = "Gender: $gender",
+                            //style = MaterialTheme.typography.body1,
+                            modifier = Modifier.padding(8.dp)
+                        )
+                        Row {
+                            IconButton(
+                                onClick = {
+                                    coroutineScope.launch {
+                                        if (vm.isFavorite(character!!)) {
+                                            vm.deleteFavorite(character!!)
+                                            colorFav = Color.White
+                                        } else {
+                                            vm.addFavorite(character!!)
+                                            colorFav = Color.Red
+                                        }
+                                    }
+                                }
+                            ) {
+                                Icon(imageVector = Icons.Filled.Favorite, contentDescription = null, tint = colorFav)
+                            }
+                            IconButton(
+                                onClick = {
+                                    coroutineScope.launch {
+                                        if (vm.isLiked(character!!)) {
+                                            vm.removeLike(character!!)
+                                            colorLike = Color.White
+                                        } else {
+                                            vm.addLike(character!!)
+                                            colorLike = Color.Blue
+                                        }
+                                    }
+                                }
+                            ) {
+                                Icon(imageVector = Icons.Filled.ThumbUp, contentDescription = null, tint = colorLike)
+                            }
+                        }
+                    }
                 }
             }
         }
-    }
+    )
 }
 
 @Composable
