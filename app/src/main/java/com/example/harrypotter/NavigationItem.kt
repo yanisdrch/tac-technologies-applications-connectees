@@ -9,7 +9,7 @@ import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Settings
+//import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.ThumbUp
@@ -38,7 +38,7 @@ sealed class NavigationItem(
     object DateRange : NavigationItem("Date", Icons.Filled.DateRange)
     object Share : NavigationItem("Partager", Icons.Filled.Share)
     object Favorite : NavigationItem("Favorite", Icons.Filled.Favorite)
-    object Settings : NavigationItem("Settings", Icons.Filled.Settings)
+    //object Settings : NavigationItem("Settings", Icons.Filled.Settings)
 
 
 }

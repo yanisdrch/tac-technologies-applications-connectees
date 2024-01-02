@@ -112,7 +112,7 @@ class MainActivity : ComponentActivity() {
 private fun prepareNavigationDrawerItems(): List<NavigationItem> = listOf(
     NavigationItem.All,
     NavigationItem.Favorite,
-    NavigationItem.Settings
+    //NavigationItem.Settings
 )
 
 
@@ -200,12 +200,12 @@ fun CharactersView(
                                     }
                                 }
 
-                                NavigationItem.Settings -> navController.navigate("settings")
+                                /*NavigationItem.Settings -> navController.navigate("settings")
                                 {
                                     popUpTo("all") {
                                         inclusive = true
                                     }
-                                }
+                                }*/
                             }
                             selectedItem.value = item
                         },
@@ -238,9 +238,11 @@ fun CharactersView(
                 composable("favorite") {
                     Favorite(navController, vm)
                 }
+                /*
                 composable("settings") {
                     Settings(navController)
                 }
+                */
                 composable("slytherin") {
                     Slytherin(navController, vm)
                 }
