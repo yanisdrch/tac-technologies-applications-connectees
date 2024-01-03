@@ -77,6 +77,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -416,14 +417,12 @@ fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
                 } else {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         // Add the character image
-                        character?.image?.let { imageUrl ->
-                            Image(
-                                painter = rememberImagePainter(data = imageUrl),
-                                contentDescription = "Character Image",
-                                modifier = Modifier.size(200.dp)
-                            )
-                        }
-
+                        val imagePainter = if (character?.image != "") rememberImagePainter(data = character?.image) else painterResource(R.drawable.anonymat)
+                        Image(
+                            painter = imagePainter,
+                            contentDescription = "Character Image",
+                            modifier = Modifier.size(200.dp).padding(top = 16.dp)
+                        )
                         Row {
                             IconButton(
                                 onClick = {

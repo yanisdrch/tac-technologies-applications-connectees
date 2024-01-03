@@ -57,6 +57,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -71,10 +72,10 @@ fun All(navController: NavHostController, vm : CharactersViewModel) {
             .background(Color(0xFF372e29))) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
                 items(vm.characters.value.sortedByDescending { it.image }) { character ->
-                    val image = rememberImagePainter(data = character.image)
+                    val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
                     CharacterItemViewList(
                         character = character,
-                        image = image,
+                        image = imagePainter,
                         textHeadColor = Color.White,
                         textSupportingColor = Color.LightGray,
                         navController = navController,
@@ -222,10 +223,10 @@ fun Slytherin(navController: NavHostController, vm : CharactersViewModel) {
             .background(Color(0xFF1a472a))) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
                 items(vm.slytherinCharacters.value.sortedByDescending { it.image }) { character ->
-                    val image = rememberImagePainter(data = character.image)
+                    val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
                     CharacterItemViewList(
                         character = character,
-                        image = image,
+                        image = imagePainter,
                         textHeadColor = Color.White,
                         textSupportingColor = Color.LightGray,
                         navController = navController,
@@ -248,10 +249,10 @@ fun Gryffindor(navController: NavHostController, vm : CharactersViewModel) {
             .background(Color(0xFF740001))) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
                 items(vm.gryffindorCharacters.value.sortedByDescending { it.image }) { character ->
-                    val image = rememberImagePainter(data = character.image)
+                    val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
                     CharacterItemViewList(
                         character = character,
-                        image = image,
+                        image = imagePainter,
                         textHeadColor = Color.White,
                         textSupportingColor = Color.LightGray,
                         navController = navController,
@@ -273,10 +274,10 @@ fun Ravenclaw(navController: NavHostController, vm : CharactersViewModel) {
             .background(Color(0xFF0e1a40))) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
                 items(vm.ravenclawCharacters.value.sortedByDescending { it.image }) { character ->
-                    val image = rememberImagePainter(data = character.image)
+                    val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
                     CharacterItemViewList(
                         character = character,
-                        image = image,
+                        image = imagePainter,
                         textHeadColor = Color.White,
                         textSupportingColor = Color.LightGray,
                         navController = navController,
@@ -299,10 +300,10 @@ fun Hufflepuff(navController: NavHostController, vm : CharactersViewModel) {
             .background(Color(0xFFecb939))) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
                 items(vm.hufflepuffCharacters.value.sortedByDescending { it.image }) { character ->
-                    val image = rememberImagePainter(data = character.image)
+                    val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
                     CharacterItemViewList(
                         character = character,
-                        image = image,
+                        image = imagePainter,
                         textHeadColor = Color.White,
                         textSupportingColor = Color.LightGray,
                         navController = navController,
@@ -325,10 +326,10 @@ fun Favorite(navController: NavHostController, vm : CharactersViewModel) {
             .background(Color(0xFFFFFFFF))) {
             LazyColumn(modifier = Modifier.fillMaxHeight()) {
                 items(vm.favoriteCharacters.value.sortedByDescending { it.image }) { character ->
-                    val image = rememberImagePainter(data = character.image)
+                    val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
                     CharacterItemViewList(
                         character = character,
-                        image = image,
+                        image = imagePainter,
                         textHeadColor = Color.Black,
                         textSupportingColor = Color.DarkGray,
                         navController = navController,
