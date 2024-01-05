@@ -12,34 +12,24 @@ import com.example.harrypotter.Utils.Companion.LIKE_TABLE
 import com.example.harrypotter.data.model.Character
 import com.example.harrypotter.data.model.Favorite
 import com.example.harrypotter.data.model.Like
-import com.example.harrypotter.data.repository.Characters
-import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface CharacterDAO {
 
-
     @Query("SELECT * FROM $CHARACTER_TABLE ORDER BY id DESC")
     fun getCharacters(): List<Character>
-
     @Query("SELECT * FROM $CHARACTER_TABLE WHERE house = 'Slytherin' ORDER BY id DESC")
     fun getSlytherinCharacters(): List<Character>
-
     @Query("SELECT * FROM $CHARACTER_TABLE WHERE house = 'Gryffindor' ORDER BY id DESC")
     fun getGryffindorCharacters(): List<Character>
-
     @Query("SELECT * FROM $CHARACTER_TABLE WHERE house = 'Ravenclaw' ORDER BY id DESC")
     fun getRavenclawCharacters(): List<Character>
-
     @Query("SELECT * FROM $CHARACTER_TABLE WHERE house = 'Hufflepuff' ORDER BY id DESC")
     fun getHufflepuffCharacters(): List<Character>
-
     @Query("SELECT * FROM $CHARACTER_TABLE WHERE id = :id")
     suspend fun getCharacter(id: String): Character
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun addComment(favorite: Favorite)
-
     @Query("DELETE FROM $FAVORITE_TABLE")
     fun deleteAllFavorites()
     @Query("DELETE FROM $LIKE_TABLE")
@@ -60,21 +50,16 @@ interface CharacterDAO {
     suspend fun deleteLike(id: String)
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addCharacter(character: Character): Long
-
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addFavorite(favorite: Favorite): Long
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun addLike(like: Like): Long
     @Update
     suspend fun updateCharacter(character: Character)
-
     @Delete
     suspend fun deleteCharacter(character: Character)
-
     @Insert
     suspend fun insertAllCharacters(characters: List<Character>)
-
     @Query("DELETE FROM $CHARACTER_TABLE")
     fun deleteAllCharacters()
-
 }

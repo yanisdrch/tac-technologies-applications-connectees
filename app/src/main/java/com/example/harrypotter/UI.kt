@@ -2,34 +2,32 @@
 
 package com.example.harrypotter
 
-import android.util.Log
 import coil.compose.rememberImagePainter
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.ThumbUp
-import androidx.compose.material3.Divider
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.Text
@@ -39,29 +37,31 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import coil.compose.rememberAsyncImagePainter
 import androidx.compose.material3.ListItemDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.painter.Painter
 import com.example.harrypotter.data.model.Character
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
-import androidx.lifecycle.viewModelScope
+import androidx.compose.ui.text.withStyle
+import androidx.navigation.NavController
 import kotlinx.coroutines.launch
 
 @Composable
@@ -365,4 +365,208 @@ fun Settings(navController: NavHostController) {
             color = Color.Black
         )
     }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
+    val character by vm.selectedCharacter.collectAsState(null)
+    val coroutineScope = rememberCoroutineScope()
+    var colorFav by remember { mutableStateOf(Color.White) }
+    var colorLike by remember { mutableStateOf(Color.White) }
+
+    LaunchedEffect(character) {
+        coroutineScope.launch {
+            if (character != null) {
+                colorFav = if (vm.isFavorite(character!!)) Color.Red else Color.White
+                colorLike = if (vm.isLiked(character!!)) Color.Blue else Color.White
+            }
+        }
+    }
+
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(text = "Character Details") },
+                navigationIcon = {
+                    IconButton(onClick = { navController.popBackStack() }) {
+                        Icon(imageVector = Icons.Filled.ArrowBack, contentDescription = "Back")
+                    }
+                }
+            )
+        },
+
+        content = { paddingValues ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color(0xFF1D1D1D))
+                    .padding(paddingValues), // Apply the padding here
+                contentAlignment = Alignment.Center
+            ) {
+                if (character == null) {
+                    CircularProgressIndicator() // Show a loading spinner
+                } else {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        // Add the character image
+                        val imagePainter = if (character?.image != "") rememberImagePainter(data = character?.image) else painterResource(R.drawable.anonymat)
+                        Image(
+                            painter = imagePainter,
+                            contentDescription = "Character Image",
+                            modifier = Modifier.size(200.dp).padding(top = 16.dp)
+                        )
+                        Row {
+                            IconButton(
+                                onClick = {
+                                    coroutineScope.launch {
+                                        if (vm.isFavorite(character!!)) {
+                                            vm.deleteFavorite(character!!)
+                                            colorFav = Color.White
+                                        } else {
+                                            vm.addFavorite(character!!)
+                                            colorFav = Color.Red
+                                        }
+                                    }
+                                }
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Filled.Favorite,
+                                    contentDescription = null,
+                                    //if isFavorite(character!!) Color.Red else Color.White
+                                    tint = colorFav
+                                )
+                            }
+                            IconButton(
+                                onClick = {
+                                    coroutineScope.launch {
+                                        if (vm.isLiked(character!!)) {
+                                            vm.removeLike(character!!)
+                                            colorLike = Color.White
+                                        } else {
+                                            vm.addLike(character!!)
+                                            colorLike = Color.Blue
+                                        }
+                                    }
+                                }
+                            ) {
+                                Icon(imageVector = Icons.Filled.ThumbUp, contentDescription = null, tint = colorLike)
+                            }
+                        }
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .verticalScroll(rememberScrollState())
+                        ) {
+                            Text(
+                                text = "${character?.name ?: "unknown"}",
+                                style = TextStyle(
+                                    fontSize = 40.sp,
+                                    fontFamily = FontFamily(Font(resId = R.font.harryp_font)),
+                                    color = Color.White
+                                ),
+                                //color = Color.White,
+                                modifier = Modifier
+                                    .padding(8.dp)
+                                    .align(Alignment.CenterHorizontally) // Centrer le texte horizontalement
+                            )
+                            val textActor = buildAnnotatedString {
+                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
+                                    append("Actor: ")
+                                }
+                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
+                                    append(if (character?.actor.isNullOrBlank()) "unknown" else character!!.actor)
+                                }
+                            }
+                            Text(
+                                text = textActor,
+                                color = Color.White,
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .align(Alignment.CenterHorizontally)
+                            )
+                            val textGender = buildAnnotatedString {
+                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
+                                    append("Gender: ")
+                                }
+                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
+                                    append(if (character?.gender.isNullOrBlank()) "unknown" else character!!.gender)
+                                }
+                            }
+                            Text(
+                                text = textGender,
+                                color = Color.White,
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .align(Alignment.CenterHorizontally)
+                            )
+                            val textSpecies = buildAnnotatedString {
+                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
+                                    append("Species: ")
+                                }
+                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
+                                    append(if (character?.species.isNullOrBlank()) "unknown" else character!!.species)
+                                }
+                            }
+                            Text(
+                                text = textSpecies,
+                                color = Color.White,
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .align(Alignment.CenterHorizontally)
+                            )
+                            val textHouse = buildAnnotatedString {
+                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
+                                    append("House: ")
+                                }
+                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
+                                    append(if (character?.house.isNullOrBlank()) "unknown" else character!!.house)
+                                }
+                            }
+                            Text(
+                                text = textHouse,
+                                color = Color.White,
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .align(Alignment.CenterHorizontally)
+                            )
+                            val textDate = buildAnnotatedString {
+                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
+                                    append("Date of birth: ")
+                                }
+                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
+                                    append(if (character?.dateOfBirth.isNullOrBlank()) "unknown" else character!!.dateOfBirth)
+                                }
+                            }
+                            Text(
+                                text = textDate,
+                                color = Color.White,
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .align(Alignment.CenterHorizontally)
+                            )
+                            val textEyeColour = buildAnnotatedString {
+                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
+                                    append("Eye colour: ")
+                                }
+                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
+                                    append(if (character?.eyeColour.isNullOrBlank()) "unknown" else character!!.eyeColour)
+                                }
+                            }
+                            Text(
+                                text = textEyeColour,
+                                color = Color.White,
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .align(Alignment.CenterHorizontally)
+                            )
+
+                        }
+
+                        // Add the Like and Favorite buttons
+
+                    }
+                }
+            }
+        }
+    )
 }

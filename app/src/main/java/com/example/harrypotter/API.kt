@@ -7,7 +7,6 @@ import retrofit2.converter.moshi.MoshiConverterFactory
 import retrofit2.http.GET
 
 const val BASE_URL = "https://hp-api.onrender.com/"
-// const val BASE_URL = "https://jsonplaceholder.typicode.com/"
 
 val moshiBuilder = Moshi.Builder()
     .add(KotlinJsonAdapterFactory())

@@ -1,17 +1,12 @@
 package com.example.harrypotter.data.model
 
 import androidx.room.Entity
-import androidx.room.Ignore
 import androidx.room.PrimaryKey
 import com.example.harrypotter.Utils.Companion.CHARACTER_TABLE
 import com.example.harrypotter.Wand
 
 @Entity(tableName = CHARACTER_TABLE)
 data class Character(
-    /*
-    @PrimaryKey(autoGenerate = true)
-    val idPrim : Int,
-     */
      val actor: String,
      val alive: Boolean,
      val alternateActors: List<String>? = emptyList(),
@@ -33,5 +28,4 @@ data class Character(
     @PrimaryKey
     val id: String,
     val name: String
-
 )

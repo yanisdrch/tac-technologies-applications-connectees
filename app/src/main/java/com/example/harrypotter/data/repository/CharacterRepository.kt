@@ -4,13 +4,8 @@ import com.example.harrypotter.data.dao.CharacterDAO
 import com.example.harrypotter.data.model.Character
 import com.example.harrypotter.data.model.Favorite
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
-import com.example.harrypotter.Wand
 import com.example.harrypotter.data.model.Like
-
-// permet de définir un nouveau type sans créer une classe de données car juste une liste à gérer
-typealias Characters = List<Character>
 
 // Le Repository est une classe, mais créée une seule fois lors du lancement de l'application (cf. BookApplication)
 class CharacterRepository(private val characterDao: CharacterDAO) {
@@ -51,29 +46,6 @@ class CharacterRepository(private val characterDao: CharacterDAO) {
 
     suspend fun getFavoriteCharactersFromRoom(): List<Character> {
         return withContext(Dispatchers.IO) {
-            //add manually some characters to favorites
-            /*
-            characterDao.addFavorite(
-                Favorite(
-                    actor = "Daniel Radcliffe",
-                    alive = true,
-                    ancestry = "half-blood",
-                    eyeColour = "green",
-                    gender = "male",
-                    hairColour = "black",
-                    hogwartsStaff = false,
-                    hogwartsStudent = true,
-                    house = "Gryffindor",
-                    image = "https://example.com/harry_potter.png",
-                    patronus = "stag",
-                    species = "human",
-                    wand = Wand("phoenix tail feather", null, 	"holly"),
-                    wizard = true,
-                    id = "9e3f7ce4-b9a7-4244-b709-dae5c1f1d4a8",
-                    name = "Harry Potter"
-                    // fill in other parameters as needed
-                )
-            )*/
             characterDao.getFavoriteCharacters()
         }
     }
@@ -85,14 +57,6 @@ class CharacterRepository(private val characterDao: CharacterDAO) {
     }
     suspend fun addCharacterToRoom(character: Character): Long {
         return characterDao.addCharacter(character)
-    }
-
-    suspend fun updateCharacterInRoom(character: Character) {
-        return characterDao.updateCharacter(character)
-    }
-
-    suspend fun deleteCharacterFromRoom(character: Character) {
-        return characterDao.deleteCharacter(character)
     }
 
     suspend fun isFavorite(character: Character): Boolean {
@@ -119,7 +83,7 @@ class CharacterRepository(private val characterDao: CharacterDAO) {
         return characterDao.addLike(character.toLike())
     }
 
-    fun Character.toFavorite(): Favorite {
+    private fun Character.toFavorite(): Favorite {
         return Favorite(
             actor = this.actor,
             alive = this.alive,
@@ -144,7 +108,7 @@ class CharacterRepository(private val characterDao: CharacterDAO) {
         )
     }
 
-    fun Character.toLike(): Like {
+    private fun Character.toLike(): Like {
         return Like(
             actor = this.actor,
             alive = this.alive,

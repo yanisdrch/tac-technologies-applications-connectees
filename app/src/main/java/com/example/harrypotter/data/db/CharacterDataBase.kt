@@ -6,15 +6,11 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
-import androidx.sqlite.db.SupportSQLiteDatabase
 import com.example.harrypotter.Utils.Companion.CHARACTER_DATABASE
 import com.example.harrypotter.data.dao.CharacterDAO
 import com.example.harrypotter.data.model.Character
 import com.example.harrypotter.data.model.Favorite
 import com.example.harrypotter.data.model.Like
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import com.example.harrypotter.utils.Converters
 
 
@@ -48,27 +44,4 @@ abstract class CharacterDataBase : RoomDatabase() {
             }
         }
     }
-
-    /**
-     * Plutôt que de créer les données dans l'activité, on pourrait tout à fait le faire ici.
-     */
-    //TODO pour le moment, ça ne marche pas :-(
-    /*private class CharacterDatabaseCallback() : Callback() {
-        override fun onCreate(db: SupportSQLiteDatabase) {
-            super.onCreate(db)
-            Log.d("BDD", "création de la bdd")
-            instance?.let { database ->
-//                scope.launch {
-                CoroutineScope(Dispatchers.IO).launch {
-                    val characterDao = database.characterDao()
-                    characterDao.deleteAllCharacters()
-                    val initialCharacters = listOf(
-                        Character(id = "9e3f7ce4-b9a7-4244-b709-dae5c1qsdqd8", name = "Yanis D", idPrim = 1),
-                        Character(id = "9e3f7ce4-b9a7-4244-b709-qsdqdqdq", name = "Jerem D", idPrim = 2),
-                    )
-                    characterDao.insertAllCharacters(initialCharacters)
-                }
-            }
-        }
-    }*/
 }
