@@ -78,9 +78,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -408,7 +412,7 @@ fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(Color.Black)
+                        .background(Color(0xFF1D1D1D))
                         .padding(paddingValues), // Apply the padding here
                     contentAlignment = Alignment.Center
                 ) {
@@ -466,54 +470,106 @@ fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
                                 .verticalScroll(rememberScrollState())
                         ) {
                             Text(
-                                text = "Species: ${character?.name ?: "unknown"}",
-                                color = Color.White,
-                                modifier = Modifier.padding(8.dp)
+                                text = "${character?.name ?: "unknown"}",
+                                style = TextStyle(
+                                    fontSize = 40.sp,
+                                    fontFamily = FontFamily(Font(resId = R.font.harryp_font)),
+                                    color = Color.White
+                                ),
+                                //color = Color.White,
+                                modifier = Modifier
+                                    .padding(8.dp)
+                                    .align(Alignment.CenterHorizontally) // Centrer le texte horizontalement
                             )
+                            val textActor = buildAnnotatedString {
+                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
+                                    append("Actor: ")
+                                }
+                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
+                                    append(if (character?.actor.isNullOrBlank()) "unknown" else character!!.actor)
+                                }
+                            }
                             Text(
-                                text = "Species: ${character?.actor ?: "unknown"}",
+                                text = textActor,
                                 color = Color.White,
-                                modifier = Modifier.padding(8.dp)
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .align(Alignment.CenterHorizontally)
                             )
+                            val textGender = buildAnnotatedString {
+                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
+                                    append("Gender: ")
+                                }
+                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
+                                    append(if (character?.gender.isNullOrBlank()) "unknown" else character!!.gender)
+                                }
+                            }
                             Text(
-                                text = "Species: ${character?.gender ?: "unknown"}",
+                                text = textGender,
                                 color = Color.White,
-                                modifier = Modifier.padding(8.dp)
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .align(Alignment.CenterHorizontally)
                             )
+                            val textSpecies = buildAnnotatedString {
+                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
+                                    append("Species: ")
+                                }
+                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
+                                    append(if (character?.species.isNullOrBlank()) "unknown" else character!!.species)
+                                }
+                            }
                             Text(
-                                text = "Species: ${character?.species ?: "unknown"}",
+                                text = textSpecies,
                                 color = Color.White,
-                                modifier = Modifier.padding(8.dp)
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .align(Alignment.CenterHorizontally)
                             )
+                            val textHouse = buildAnnotatedString {
+                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
+                                    append("House: ")
+                                }
+                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
+                                    append(if (character?.house.isNullOrBlank()) "unknown" else character!!.house)
+                                }
+                            }
                             Text(
-                                text = "House: ${character?.house ?: "unknown"}",
+                                text = textHouse,
                                 color = Color.White,
-                                modifier = Modifier.padding(8.dp)
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .align(Alignment.CenterHorizontally)
                             )
+                            val textDate = buildAnnotatedString {
+                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
+                                    append("Date of birth: ")
+                                }
+                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
+                                    append(if (character?.dateOfBirth.isNullOrBlank()) "unknown" else character!!.dateOfBirth)
+                                }
+                            }
                             Text(
-                                text = "Date of Birth: ${character?.dateOfBirth ?: "unknown"}",
+                                text = textDate,
                                 color = Color.White,
-                                modifier = Modifier.padding(8.dp)
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .align(Alignment.CenterHorizontally)
                             )
+                            val textEyeColour = buildAnnotatedString {
+                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
+                                    append("Eye colour: ")
+                                }
+                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
+                                    append(if (character?.eyeColour.isNullOrBlank()) "unknown" else character!!.eyeColour)
+                                }
+                            }
                             Text(
-                                text = "Ancestry: ${character?.ancestry ?: "unknown"}",
+                                text = textEyeColour,
                                 color = Color.White,
-                                modifier = Modifier.padding(8.dp)
-                            )
-                            Text(
-                                text = "Eye Colour: ${character?.eyeColour ?: "unknown"}",
-                                color = Color.White,
-                                modifier = Modifier.padding(8.dp)
-                            )
-                            Text(
-                                text = "Hair Colour: ${character?.hairColour ?: "unknown"}",
-                                color = Color.White,
-                                modifier = Modifier.padding(8.dp)
-                            )
-                            Text(
-                                text = "Alive: ${character?.alive ?: "unknown"}",
-                                color = Color.White,
-                                modifier = Modifier.padding(8.dp)
+                                modifier = Modifier
+                                    .padding(5.dp)
+                                    .align(Alignment.CenterHorizontally)
                             )
 
                         }
