@@ -96,4 +96,7 @@ dependencies {
 
     // optional - Kotlin Extensions and Coroutines support for Room
     implementation("androidx.room:room-ktx:2.5.2")
+
+    implementation "com.google.accompanist:accompanist-pager:0.20.2"
+
 }

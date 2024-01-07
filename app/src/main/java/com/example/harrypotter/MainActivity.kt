@@ -194,22 +194,22 @@ fun CharactersView(
                 startDestination = startDestination
             ) {
                 composable("all") {
-                    All(navController, vm)
+                    All(navController, vm, true)
                 }
                 composable("favorite") {
                     Favorite(navController, vm)
                 }
                 composable("slytherin") {
-                    Slytherin(navController, vm)
+                    Slytherin(navController, vm, false)
                 }
                 composable("gryffindor") {
-                    Gryffindor(navController, vm)
+                    Gryffindor(navController, vm, false)
                 }
                 composable("ravenclaw") {
-                    Ravenclaw(navController, vm)
+                    Ravenclaw(navController, vm, false)
                 }
                 composable("hufflepuff") {
-                    Hufflepuff(navController, vm)
+                    Hufflepuff(navController, vm, false)
                 }
                 // add composable for characterDetail given the id
                 composable("characterDetail/{id}") { backStackEntry ->
