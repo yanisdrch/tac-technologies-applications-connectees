@@ -80,6 +80,7 @@ class CharacterRepository(private val characterDao: CharacterDAO) {
     }
 
     suspend fun addLikeToRoom(character: Character): Long {
+        // there is already a toLike fun in utils.Converters, let's use it :
         return characterDao.addLike(character.toLike())
     }
 
@@ -107,6 +108,7 @@ class CharacterRepository(private val characterDao: CharacterDAO) {
             name = this.name
         )
     }
+
 
     private fun Character.toLike(): Like {
         return Like(

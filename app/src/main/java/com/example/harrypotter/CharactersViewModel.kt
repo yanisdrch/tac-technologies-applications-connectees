@@ -52,7 +52,7 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
         refreshCharacters()
     }
 
-    fun refreshCharacters() {
+    private fun refreshCharacters() {
         viewModelScope.launch {
             try {
                 val charactersList = APIService.retrofitCharactersService.getCharacters()
@@ -84,7 +84,7 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
         }
     }
 
-    fun refreshFavoriteCharacters () {
+    private fun refreshFavoriteCharacters () {
         viewModelScope.launch {
             try {
                 val favoriteCharactersFromRoom = repository.getFavoriteCharactersFromRoom()
@@ -97,7 +97,7 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
             }
         }
     }
-    fun refreshLikeCharacters () {
+    private fun refreshLikeCharacters () {
         viewModelScope.launch {
             try {
                 val likeCharactersFromRoom = repository.getLikeCharactersFromRoom()
@@ -116,10 +116,9 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
             _selectedCharacter.emit(repository.getCharacterFromRoom(characterId))
         }
     }
-    suspend fun addFavorite(character: com.example.harrypotter.data.model.Character): Long {
+    suspend fun addFavorite(character: com.example.harrypotter.data.model.Character) {
         idCharacter.value = repository.addFavoriteToRoom(character)
         refreshFavoriteCharacters() // Mise à jour manuelle des données car on n'a plus de Flow
-        return idCharacter.value
     }
 
     suspend fun deleteFavorite(character: com.example.harrypotter.data.model.Character) {
@@ -138,10 +137,9 @@ class CharactersViewModel(private val repository: CharacterRepository) : ViewMod
         refreshLikeCharacters() // Mise à jour manuelle des données car on n'a plus de Flow
     }
 
-    suspend fun addLike(character: com.example.harrypotter.data.model.Character): Long {
+    suspend fun addLike(character: com.example.harrypotter.data.model.Character) {
         idCharacter.value = repository.addLikeToRoom(character)
         refreshLikeCharacters() // Mise à jour manuelle des données car on n'a plus de Flow
-        return idCharacter.value
     }
 
     suspend fun getFavoriteCharacter(): List<Character> {
