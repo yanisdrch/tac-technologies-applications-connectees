@@ -3,7 +3,6 @@ package com.example.harrypotter.data.model
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.example.harrypotter.Utils.Companion.LIKE_TABLE
-import com.example.harrypotter.Wand
 
 @Entity(tableName = LIKE_TABLE)
 data class Like(

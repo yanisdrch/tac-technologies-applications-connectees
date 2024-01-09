@@ -8,6 +8,4 @@ class Utils {
         const val FAVORITE_TABLE = "favorite_table"
         const val LIKE_TABLE = "like_table"
     }
-
-
 }

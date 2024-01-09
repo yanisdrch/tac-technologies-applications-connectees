@@ -1,4 +1,4 @@
-package com.example.harrypotter
+package com.example.harrypotter.data.model
 
 
 import com.squareup.moshi.Json

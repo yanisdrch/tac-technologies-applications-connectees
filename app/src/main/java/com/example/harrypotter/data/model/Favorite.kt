@@ -3,7 +3,6 @@ package com.example.harrypotter.data.model
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import com.example.harrypotter.Utils.Companion.FAVORITE_TABLE
-import com.example.harrypotter.Wand
 
 @Entity(tableName = FAVORITE_TABLE)
 data class Favorite(
