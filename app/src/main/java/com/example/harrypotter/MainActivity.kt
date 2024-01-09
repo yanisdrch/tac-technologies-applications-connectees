@@ -108,9 +108,6 @@ fun CharactersView(
     // on a besoin d'un contexte pour afficher des toasts
     val contextForToast = LocalContext.current.applicationContext
 
-    // on o besoin de connaître l'état de la zone d'affichage des snackbars
-    val snackbarHostState = remember { SnackbarHostState() }
-
     // scope des coroutines pour lancer l'affichage de toast par exemple
     val coroutineScope = rememberCoroutineScope()
 
