@@ -220,7 +220,6 @@ fun CharactersView(
             }
         }
     }
-    DateDialogScreen(dialogState = dateDialogState)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -299,23 +298,3 @@ fun MyBottomBar(contextForToast: Context, navController: NavHostController) {
 
 }
 
-@Composable
-fun DateDialogScreen(dialogState: MutableState<Boolean>) {
-    if (dialogState.value) {
-        AlertDialog(
-            onDismissRequest = { dialogState.value = false },
-            title = { Text("Choisissez une date") },
-            text = { Text("TODO : Afficher un calendirer") },
-            confirmButton = {
-                TextButton(content = { Text(text = "Valider") },
-                    onClick = { dialogState.value = false }
-                )
-            },
-            dismissButton = {
-                TextButton(content = { Text(text = "Annuler") },
-                    onClick = { dialogState.value = false }
-                )
-            }
-        )
-    }
-}
