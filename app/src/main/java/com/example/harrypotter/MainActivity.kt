@@ -114,9 +114,6 @@ fun CharactersView(
     // scope des coroutines pour lancer l'affichage de toast par exemple
     val coroutineScope = rememberCoroutineScope()
 
-    // petit compteur juste pour affichage dans les snackbars
-    var clickCount by remember { mutableStateOf(0) }
-
     // Contexte pour sortir de l'application (entre autres)
     val context = LocalContext.current
 
@@ -152,15 +149,6 @@ fun CharactersView(
                             when (item) {
                                 NavigationItem.All -> navController.navigate("all")
                                 NavigationItem.CharacterDetails -> navController.navigate("characterDetail")
-
-                                NavigationItem.DateRange -> TODO()
-                                NavigationItem.Menu -> TODO()
-                                NavigationItem.Share -> TODO()
-                                NavigationItem.Slytherin -> TODO()
-                                NavigationItem.Gryffindor -> TODO()
-                                NavigationItem.Ravenclaw -> TODO()
-                                NavigationItem.Hufflepuff -> TODO()
-
                                 NavigationItem.Favorite -> navController.navigate("favorite")
                                 {
                                     popUpTo("all") {
