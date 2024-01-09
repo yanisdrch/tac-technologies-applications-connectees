@@ -524,29 +524,6 @@ fun Favorite(navController: NavHostController, vm : CharactersViewModel) {
     }
 }
 
-@Composable
-fun Settings(navController: NavHostController) {
-    // Modifier pour aligner le texte au centre de l'écran
-    val modifier = Modifier
-        .fillMaxSize()
-        .wrapContentSize(Alignment.Center)
-    Column(
-        modifier = Modifier
-            .fillMaxSize(),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        // Composant Text avec l'alignement spécifié
-        Text(
-            text = "Settings",
-            modifier = modifier,
-            textAlign = TextAlign.Center, // Vous pouvez changer l'alignement ici
-            fontSize = 24.sp,
-            color = Color.Black
-        )
-    }
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
