@@ -4,7 +4,9 @@ import androidx.annotation.DrawableRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -28,8 +30,8 @@ sealed class NavigationItem(
     object Ravenclaw : NavigationItem("Ravenclaw", iconResId = R.drawable.icon_serdaigle)
     object Hufflepuff : NavigationItem("Hufflepuff", iconResId = R.drawable.icon_poufsouffle)
     object Menu : NavigationItem("Menu", Icons.Default.Menu)
-    object DateRange : NavigationItem("Date", Icons.Filled.DateRange)
-    object Share : NavigationItem("Partager", Icons.Filled.Share)
+    object List : NavigationItem("List", Icons.Filled.List)
+    object Grid : NavigationItem("Grid", Icons.Filled.MoreVert)
     object Favorite : NavigationItem("Favorite", Icons.Filled.Favorite)
     object CharacterDetails : NavigationItem("CharacterDetails")
 

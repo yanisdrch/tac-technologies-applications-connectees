@@ -22,7 +22,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -34,8 +33,6 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationDrawerItem
 import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.MutableState
@@ -46,7 +43,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
@@ -166,7 +162,7 @@ fun CharactersView(
     {
         Scaffold(
             topBar = {
-                MyTopAppBar(contextForToast, dateDialogState) {
+                MyTopAppBar(contextForToast, dateDialogState, vm) {
                     // comportement du bouton de menu
                     coroutineScope.launch {
                         drawerState.open()
@@ -181,22 +177,22 @@ fun CharactersView(
                 startDestination = startDestination
             ) {
                 composable("all") {
-                    All(navController, vm, true)
+                    All(navController, vm)
                 }
                 composable("favorite") {
                     Favorite(navController, vm)
                 }
                 composable("slytherin") {
-                    Slytherin(navController, vm, false)
+                    Slytherin(navController, vm)
                 }
                 composable("gryffindor") {
-                    Gryffindor(navController, vm, false)
+                    Gryffindor(navController, vm)
                 }
                 composable("ravenclaw") {
-                    Ravenclaw(navController, vm, false)
+                    Ravenclaw(navController, vm)
                 }
                 composable("hufflepuff") {
-                    Hufflepuff(navController, vm, false)
+                    Hufflepuff(navController, vm)
                 }
                 // add composable for characterDetail given the id
                 composable("characterDetail/{id}") { backStackEntry ->
@@ -211,7 +207,7 @@ fun CharactersView(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MyTopAppBar(context: Context, dialogState: MutableState<Boolean>, onNavIconClick: () -> Unit) {
+fun MyTopAppBar(context: Context, dialogState: MutableState<Boolean>, vm: CharactersViewModel, onNavIconClick: () -> Unit) {
     TopAppBar(
         title = { Text(text = "Harry Potter", style = TextStyle(fontSize = 44.sp, fontFamily = FontFamily(Font(resId = R.font.harryp_font)))) },
         modifier = Modifier,
@@ -229,17 +225,16 @@ fun MyTopAppBar(context: Context, dialogState: MutableState<Boolean>, onNavIconC
         },
         actions = {
             IconButton(onClick = {
-                Toast.makeText(context, "Choix de date", Toast.LENGTH_SHORT)
+                Toast.makeText(context, "Affichage changé", Toast.LENGTH_SHORT)
                     .show()
                 dialogState.value = true
+                vm.isDefaultListView.value = !vm.isDefaultListView.value
             }) {
-                Icon(NavigationItem.DateRange.icon, contentDescription = "Localized description")
-            }
-            IconButton(onClick = {
-                Toast.makeText(context, "Partager", Toast.LENGTH_SHORT)
-                    .show()
-            }) {
-                Icon(NavigationItem.Share.icon, contentDescription = "Localized description")
+                if(vm.isDefaultListView.value){
+                    Icon(NavigationItem.Grid.icon, contentDescription = "Grid")
+                }else{
+                    Icon(NavigationItem.List.icon, contentDescription = "List")
+                }
             }
         }
     )

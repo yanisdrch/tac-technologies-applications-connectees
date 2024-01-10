@@ -9,7 +9,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -18,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -54,6 +52,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -71,9 +70,9 @@ import androidx.navigation.NavController
 import kotlinx.coroutines.launch
 
 @Composable
-fun All(navController: NavHostController, vm : CharactersViewModel, isDefaultListView : Boolean) {
+fun All(navController: NavHostController, vm: CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
-        if(isDefaultListView) {
+        if(vm.isDefaultListView.value) {
             Column(
                 modifier = Modifier
                     .padding(0.dp, 65.dp, 0.dp, 65.dp)
@@ -300,9 +299,9 @@ fun CharacterItemViewList(
     )
 }
 @Composable
-fun Slytherin(navController: NavHostController, vm : CharactersViewModel, isDefaultListView : Boolean) {
+fun Slytherin(navController: NavHostController, vm: CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
-        if (isDefaultListView){
+        if (vm.isDefaultListView.value){
             Column(modifier = Modifier
                 .padding(0.dp, 65.dp, 0.dp, 65.dp)
                 .background(Color(0xFF1a472a))) {
@@ -350,9 +349,9 @@ fun Slytherin(navController: NavHostController, vm : CharactersViewModel, isDefa
 }
 
 @Composable
-fun Gryffindor(navController: NavHostController, vm : CharactersViewModel, isDefaultViewList : Boolean) {
+fun Gryffindor(navController: NavHostController, vm: CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
-        if (isDefaultViewList){
+        if (vm.isDefaultListView.value){
             Column(modifier = Modifier
                 .padding(0.dp, 65.dp, 0.dp, 65.dp)
                 .background(Color(0xFF740001))) {
@@ -399,9 +398,9 @@ fun Gryffindor(navController: NavHostController, vm : CharactersViewModel, isDef
     }
 }
 @Composable
-fun Ravenclaw(navController: NavHostController, vm : CharactersViewModel, isDefaultViewList : Boolean) {
+fun Ravenclaw(navController: NavHostController, vm: CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
-        if (isDefaultViewList){
+        if (vm.isDefaultListView.value){
             Column(modifier = Modifier
                 .padding(0.dp, 65.dp, 0.dp, 65.dp)
                 .background(Color(0xFF0e1a40))) {
@@ -449,9 +448,9 @@ fun Ravenclaw(navController: NavHostController, vm : CharactersViewModel, isDefa
 }
 
 @Composable
-fun Hufflepuff(navController: NavHostController, vm : CharactersViewModel, isDefaultViewList : Boolean) {
+fun Hufflepuff(navController: NavHostController, vm: CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
-        if (isDefaultViewList){
+        if (vm.isDefaultListView.value){
             Column(modifier = Modifier
                 .padding(0.dp, 65.dp, 0.dp, 65.dp)
                 .background(Color(0xFFecb939))) {

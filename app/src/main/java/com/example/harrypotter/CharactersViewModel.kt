@@ -6,6 +6,7 @@ import androidx.compose.runtime.State
 import kotlinx.coroutines.flow.asStateFlow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -22,6 +23,7 @@ import kotlinx.coroutines.withContext
 class CharactersViewModel(private val repository: CharacterRepository) : ViewModel() {
 
     var idCharacter: MutableState<Long> = mutableStateOf(0L)
+    val isDefaultListView = mutableStateOf(true)
 
     // les données reçues de l'API
     private val _characters: MutableState<List<Character>> = mutableStateOf(emptyList())
