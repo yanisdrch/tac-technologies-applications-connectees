@@ -152,6 +152,8 @@ fun CharactersView(
                                         inclusive = true
                                     }
                                 }
+
+                                else -> {}
                             }
                             selectedItem.value = item
                         },
