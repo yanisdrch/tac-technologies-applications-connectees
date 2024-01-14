@@ -89,7 +89,6 @@ fun CharactersView(
     shouldExitApp: Boolean,
     navController: NavHostController = rememberNavController(),
 ) {
-    // on affiche ou non la boite de dialogue pour la date en utilisant un State
     val dateDialogState = remember { mutableStateOf(false) }
 
     // on mémorise l'état du menu (ouvert ou fermé)
@@ -169,7 +168,7 @@ fun CharactersView(
                     }
                 }
             },
-            bottomBar = { MyBottomBar(contextForToast = contextForToast, navController = navController) }
+            bottomBar = { MyBottomBar(navController = navController) }
         ) {
             NavHost(
                 modifier = modifier,
@@ -194,7 +193,6 @@ fun CharactersView(
                 composable("hufflepuff") {
                     Hufflepuff(navController, vm)
                 }
-                // add composable for characterDetail given the id
                 composable("characterDetail/{id}") { backStackEntry ->
                     val id = backStackEntry.arguments?.getString("id")
                     vm.getCharacter(id!!)
@@ -241,9 +239,9 @@ fun MyTopAppBar(context: Context, dialogState: MutableState<Boolean>, vm: Charac
 }
 
 @Composable
-fun MyBottomBar(contextForToast: Context, navController: NavHostController) {
+fun MyBottomBar(navController: NavHostController) {
 
-    // on garde en mémoire le dernier item cliqué. Par défaut on ne veut rien de sélectionné.
+    // on garde en mémoire le dernier item cliqué
     var selectedItem by remember { mutableStateOf(-1) }
 
     // liste des items de la barre

@@ -52,13 +52,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
@@ -108,13 +108,11 @@ fun All(navController: NavHostController, vm: CharactersViewModel) {
             ) {items(vm.characters.value.sortedByDescending { it.image }) { character ->
                 val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
                 CharacterItemViewList2(
-                    character = character,
                     image = imagePainter,
                     textHeadColor = Color.White,
                     cardColor = Color(0xFF372e29),
                     navController = navController,
-                    viewModel = vm,
-                    isNotFavoritePage = true,
+                    character = character,
                 )
             }
             }
@@ -126,12 +124,10 @@ fun All(navController: NavHostController, vm: CharactersViewModel) {
 @Composable
 fun CharacterItemViewList2(
     image: Painter,
-    isNotFavoritePage : Boolean,
     textHeadColor: Color,
     cardColor: Color,
     navController: NavHostController,
     character: Character,
-    viewModel: CharactersViewModel,
 ) {
     Card(
         shape = RoundedCornerShape(10.dp),
@@ -177,7 +173,6 @@ fun CharacterItemViewList2(
 fun CharacterItemViewList(
     image: Painter,
     isNotFavoritePage : Boolean,
-    //onFollowButtonClick: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     textHeadColor: Color,
     textSupportingColor: Color,
@@ -332,13 +327,11 @@ fun Slytherin(navController: NavHostController, vm: CharactersViewModel) {
             ) {items(vm.slytherinCharacters.value.sortedByDescending { it.image }) { character ->
                 val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
                 CharacterItemViewList2(
-                    character = character,
                     image = imagePainter,
                     textHeadColor = Color.White,
                     cardColor = Color(0xFF1a472a),
                     navController = navController,
-                    viewModel = vm,
-                    isNotFavoritePage = true,
+                    character = character,
                 )
             }
             }
@@ -382,13 +375,11 @@ fun Gryffindor(navController: NavHostController, vm: CharactersViewModel) {
             ) {items(vm.gryffindorCharacters.value.sortedByDescending { it.image }) { character ->
                 val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
                 CharacterItemViewList2(
-                    character = character,
                     image = imagePainter,
                     textHeadColor = Color.White,
                     cardColor = Color(0xFF740001),
                     navController = navController,
-                    viewModel = vm,
-                    isNotFavoritePage = true,
+                    character = character,
                 )
             }
             }
@@ -431,13 +422,11 @@ fun Ravenclaw(navController: NavHostController, vm: CharactersViewModel) {
             ) {items(vm.ravenclawCharacters.value.sortedByDescending { it.image }) { character ->
                 val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
                 CharacterItemViewList2(
-                    character = character,
                     image = imagePainter,
                     textHeadColor = Color.White,
                     cardColor = Color(0xFF0e1a40),
                     navController = navController,
-                    viewModel = vm,
-                    isNotFavoritePage = true,
+                    character = character,
                 )
             }
             }
@@ -481,13 +470,11 @@ fun Hufflepuff(navController: NavHostController, vm: CharactersViewModel) {
             ) {items(vm.hufflepuffCharacters.value.sortedByDescending { it.image }) { character ->
                 val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
                 CharacterItemViewList2(
-                    character = character,
                     image = imagePainter,
                     textHeadColor = Color.White,
                     cardColor = Color(0xFFecb939),
                     navController = navController,
-                    viewModel = vm,
-                    isNotFavoritePage = true,
+                    character = character,
                 )
             }
             }
@@ -525,15 +512,20 @@ fun Favorite(navController: NavHostController, vm : CharactersViewModel) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+// affiché lorsque l'utilisateur appuie sur un personnage pour en avoir la description
 fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
     val character by vm.selectedCharacter.collectAsState(null)
     val coroutineScope = rememberCoroutineScope()
     var colorFav by remember { mutableStateOf(Color.White) }
     var colorLike by remember { mutableStateOf(Color.White) }
+    var isFavorite by remember { mutableStateOf(false) }
+    var isLiked by remember { mutableStateOf(false) }
 
     LaunchedEffect(character) {
         coroutineScope.launch {
             if (character != null) {
+                isFavorite = vm.isFavorite(character!!)
+                isLiked = vm.isLiked(character!!)
                 colorFav = if (vm.isFavorite(character!!)) Color.Red else Color.White
                 colorLike = if (vm.isLiked(character!!)) Color.Blue else Color.White
             }
@@ -572,41 +564,20 @@ fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
                             modifier = Modifier.size(200.dp).padding(top = 16.dp)
                         )
                         Row {
-                            IconButton(
-                                onClick = {
-                                    coroutineScope.launch {
-                                        if (vm.isFavorite(character!!)) {
-                                            vm.deleteFavorite(character!!)
-                                            colorFav = Color.White
-                                        } else {
-                                            vm.addFavorite(character!!)
-                                            colorFav = Color.Red
-                                        }
-                                    }
-                                }
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Filled.Favorite,
-                                    contentDescription = null,
-                                    //if isFavorite(character!!) Color.Red else Color.White
-                                    tint = colorFav
-                                )
-                            }
-                            IconButton(
-                                onClick = {
-                                    coroutineScope.launch {
-                                        if (vm.isLiked(character!!)) {
-                                            vm.removeLike(character!!)
-                                            colorLike = Color.White
-                                        } else {
-                                            vm.addLike(character!!)
-                                            colorLike = Color.Blue
-                                        }
-                                    }
-                                }
-                            ) {
-                                Icon(imageVector = Icons.Filled.ThumbUp, contentDescription = null, tint = colorLike)
-                            }
+                            InteractionButton(
+                                isActivated = isFavorite,
+                                onActivate = { vm.addFavorite(character!!); colorFav = Color.Red },
+                                onDeactivate = { vm.deleteFavorite(character!!); colorFav = Color.White },
+                                icon = Icons.Filled.Favorite,
+                                activeColor = Color.Red
+                            )
+                            InteractionButton(
+                                isActivated = isLiked,
+                                onActivate = { vm.addLike(character!!); colorLike = Color.Blue },
+                                onDeactivate = { vm.removeLike(character!!); colorLike = Color.White },
+                                icon = Icons.Filled.ThumbUp,
+                                activeColor = Color.Blue
+                            )
                         }
                         Column(
                             modifier = Modifier
@@ -620,109 +591,72 @@ fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
                                     fontFamily = FontFamily(Font(resId = R.font.harryp_font)),
                                     color = Color.White
                                 ),
-                                //color = Color.White,
                                 modifier = Modifier
                                     .padding(8.dp)
-                                    .align(Alignment.CenterHorizontally) // Centrer le texte horizontalement
+                                    .fillMaxWidth(),
+                                textAlign = TextAlign.Center
                             )
-                            val textActor = buildAnnotatedString {
-                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
-                                    append("Actor: ")
-                                }
-                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
-                                    append(if (character?.actor.isNullOrBlank()) "unknown" else character!!.actor)
-                                }
-                            }
-                            Text(
-                                text = textActor,
-                                color = Color.White,
-                                modifier = Modifier
-                                    .padding(5.dp)
-                                    .align(Alignment.CenterHorizontally)
-                            )
-                            val textGender = buildAnnotatedString {
-                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
-                                    append("Gender: ")
-                                }
-                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
-                                    append(if (character?.gender.isNullOrBlank()) "unknown" else character!!.gender)
-                                }
-                            }
-                            Text(
-                                text = textGender,
-                                color = Color.White,
-                                modifier = Modifier
-                                    .padding(5.dp)
-                                    .align(Alignment.CenterHorizontally)
-                            )
-                            val textSpecies = buildAnnotatedString {
-                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
-                                    append("Species: ")
-                                }
-                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
-                                    append(if (character?.species.isNullOrBlank()) "unknown" else character!!.species)
-                                }
-                            }
-                            Text(
-                                text = textSpecies,
-                                color = Color.White,
-                                modifier = Modifier
-                                    .padding(5.dp)
-                                    .align(Alignment.CenterHorizontally)
-                            )
-                            val textHouse = buildAnnotatedString {
-                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
-                                    append("House: ")
-                                }
-                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
-                                    append(if (character?.house.isNullOrBlank()) "unknown" else character!!.house)
-                                }
-                            }
-                            Text(
-                                text = textHouse,
-                                color = Color.White,
-                                modifier = Modifier
-                                    .padding(5.dp)
-                                    .align(Alignment.CenterHorizontally)
-                            )
-                            val textDate = buildAnnotatedString {
-                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
-                                    append("Date of birth: ")
-                                }
-                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
-                                    append(if (character?.dateOfBirth.isNullOrBlank()) "unknown" else character!!.dateOfBirth)
-                                }
-                            }
-                            Text(
-                                text = textDate,
-                                color = Color.White,
-                                modifier = Modifier
-                                    .padding(5.dp)
-                                    .align(Alignment.CenterHorizontally)
-                            )
-                            val textEyeColour = buildAnnotatedString {
-                                withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
-                                    append("Eye colour: ")
-                                }
-                                withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
-                                    append(if (character?.eyeColour.isNullOrBlank()) "unknown" else character!!.eyeColour)
-                                }
-                            }
-                            Text(
-                                text = textEyeColour,
-                                color = Color.White,
-                                modifier = Modifier
-                                    .padding(5.dp)
-                                    .align(Alignment.CenterHorizontally)
-                            )
-
+                            AnnotatedText("Actor", character?.actor)
+                            AnnotatedText("Gender", character?.gender)
+                            AnnotatedText("Species", character?.species)
+                            AnnotatedText("House", character?.house)
+                            AnnotatedText("Date of birth", character?.dateOfBirth)
+                            AnnotatedText("Eye colour", character?.eyeColour)
                         }
-
-                        // Add the Like and Favorite buttons
-
                     }
                 }
             }
         }
     )
+}
+
+@Composable
+// la description d'un personnage
+fun AnnotatedText(label: String, value: String?) {
+    val text = buildAnnotatedString {
+        withStyle(style = SpanStyle(color = Color.White, fontFamily = FontFamily(Font(resId = R.font.roboto_italic)))) {
+            append("$label: ")
+        }
+        withStyle(style = SpanStyle(color = Color.LightGray, fontFamily = FontFamily(Font(resId = R.font.roboto_black)))) {
+            append(if (value.isNullOrBlank()) "unknown" else value)
+        }
+    }
+    Text(
+        text = text,
+        color = Color.White,
+        modifier = Modifier
+            .padding(5.dp)
+            .fillMaxWidth(),
+        textAlign = TextAlign.Center
+    )
+}
+
+@Composable
+// les boutons like et favorite depuis la description d'un personnage
+fun InteractionButton(
+    isActivated: Boolean,
+    onActivate: suspend () -> Unit,
+    onDeactivate: suspend () -> Unit,
+    icon: ImageVector,
+    activeColor: Color,
+    inactiveColor: Color = Color.White
+) {
+    val coroutineScope = rememberCoroutineScope()
+    IconButton(
+        onClick = {
+            coroutineScope.launch {
+                if (isActivated) {
+                    onDeactivate()
+                } else {
+                    onActivate()
+                }
+            }
+        }
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            tint = if (isActivated) activeColor else inactiveColor
+        )
+    }
 }
