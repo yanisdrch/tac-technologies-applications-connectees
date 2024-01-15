@@ -487,24 +487,47 @@ fun Hufflepuff(navController: NavHostController, vm: CharactersViewModel) {
 @Composable
 fun Favorite(navController: NavHostController, vm : CharactersViewModel) {
     if (vm.errorMessage.isEmpty()) {
-        Column(modifier = Modifier
-            .padding(0.dp, 65.dp, 0.dp, 65.dp)
-            .background(Color(0xFFFFFFFF))) {
-            LazyColumn(modifier = Modifier.fillMaxHeight()) {
-                items(vm.favoriteCharacters.value.sortedByDescending { it.image }) { character ->
-                    val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
-                    CharacterItemViewList(
-                        character = character,
-                        image = imagePainter,
-                        textHeadColor = Color.Black,
-                        textSupportingColor = Color.DarkGray,
-                        navController = navController,
-                        viewModel = vm,
-                        isNotFavoritePage = false,
-                    )
+        if (vm.isDefaultListView.value){
+            Column(modifier = Modifier
+                .padding(0.dp, 65.dp, 0.dp, 65.dp)
+                .background(Color(0xFFFFFFFF))) {
+                LazyColumn(modifier = Modifier.fillMaxHeight()) {
+                    items(vm.favoriteCharacters.value.sortedByDescending { it.image }) { character ->
+                        val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
+                        CharacterItemViewList(
+                            character = character,
+                            image = imagePainter,
+                            textHeadColor = Color.Black,
+                            textSupportingColor = Color.DarkGray,
+                            navController = navController,
+                            viewModel = vm,
+                            isNotFavoritePage = false,
+                        )
+                    }
                 }
             }
+        } else {
+            val configuration = LocalConfiguration.current
+            val screenWidthDp = configuration.screenWidthDp
+            val columns = screenWidthDp / 150
+
+            LazyVerticalGrid(
+                columns = GridCells.Fixed(columns),
+                modifier = Modifier.fillMaxSize().padding(0.dp, 65.dp, 0.dp, 80.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {items(vm.favoriteCharacters.value.sortedByDescending { it.image }) { character ->
+                val imagePainter = if (character.image != "") rememberImagePainter(data = character.image) else painterResource(R.drawable.anonymat)
+                CharacterItemViewList2(
+                    image = imagePainter,
+                    textHeadColor = Color.Black,
+                    cardColor = Color(0xFFFFFFFF),
+                    navController = navController,
+                    character = character,
+                )
+            }
+            }
         }
+
     } else {
         Text(vm.errorMessage)
     }
