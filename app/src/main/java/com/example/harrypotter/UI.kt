@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -113,6 +114,8 @@ fun All(navController: NavHostController, vm: CharactersViewModel) {
                     cardColor = Color(0xFF372e29),
                     navController = navController,
                     character = character,
+                    viewModel = vm,
+                    isNotFavoritePage = true,
                 )
             }
             }
@@ -124,15 +127,18 @@ fun All(navController: NavHostController, vm: CharactersViewModel) {
 @Composable
 fun CharacterItemViewList2(
     image: Painter,
+    isNotFavoritePage : Boolean,
     textHeadColor: Color,
     cardColor: Color,
     navController: NavHostController,
     character: Character,
-) {
+    viewModel: CharactersViewModel,
+    ) {
+    val coroutineScope = rememberCoroutineScope()
     Card(
         shape = RoundedCornerShape(10.dp),
         modifier = Modifier
-            .size(150.dp,180.dp)
+            .size(150.dp,205.dp)
             .padding(10.dp)
             .clickable {
                 navController.navigate("characterDetail/${character.id}")
@@ -152,8 +158,8 @@ fun CharacterItemViewList2(
                     .clip(RoundedCornerShape(10.dp))
             )
             Box (
-                contentAlignment = Alignment.Center,
-                modifier = Modifier.fillMaxSize().padding(5.dp)
+                contentAlignment = Alignment.TopCenter,
+                modifier = Modifier.padding(start = 5.dp, top = 10.dp, end = 5.dp, bottom = 10.dp)
             ) {
                 Text(
                     text = character.name,
@@ -164,6 +170,56 @@ fun CharacterItemViewList2(
                     ),
                     textAlign = TextAlign.Center
                 )
+                if (isNotFavoritePage) {
+                    var colorFav by remember { mutableStateOf(Color.White) }
+                    var colorLike by remember { mutableStateOf(Color.White) }
+                    LaunchedEffect(key1 = character) {
+                        val favoriteCharacters = viewModel.getFavoriteCharacter()
+                        val likeCharacters = viewModel.getLikeCharacter()
+                        if (character in favoriteCharacters){
+                            colorFav = Color.Red
+                        }
+                        if (character in likeCharacters){
+                            colorLike = Color.Blue
+                        }
+                    }
+                    Row(modifier = Modifier.padding(top = 25.dp)){
+                        IconButton(
+                            modifier = Modifier.size(24.dp),
+                            onClick = {
+                                coroutineScope.launch {
+                                    if (viewModel.isLiked(character!!)) {
+                                        viewModel.removeLike(character!!)
+                                        colorLike = Color.White
+                                    } else {
+                                        viewModel.addLike(character!!)
+                                        colorLike = Color.Blue
+                                    }
+                                }
+                            }
+                        ) {
+                            Icon(imageVector = Icons.Filled.ThumbUp, contentDescription = null, tint = colorLike)
+                        }
+                        Spacer(modifier = Modifier.padding(5.dp))
+                        IconButton(
+                            modifier = Modifier.size(24.dp),
+                            onClick = {
+                                coroutineScope.launch {
+                                    if (viewModel.isFavorite(character!!)) {
+                                        viewModel.deleteFavorite(character!!)
+                                        colorFav = Color.White
+                                    } else {
+                                        viewModel.addFavorite(character!!)
+                                        colorFav = Color.Red
+                                    }
+                                }
+                            }
+                        ) {
+                            Icon(imageVector = Icons.Filled.Favorite, contentDescription = null, tint = colorFav)
+                        }
+                    }
+
+                }
             }
         }
     }
@@ -332,6 +388,8 @@ fun Slytherin(navController: NavHostController, vm: CharactersViewModel) {
                     cardColor = Color(0xFF1a472a),
                     navController = navController,
                     character = character,
+                    viewModel = vm,
+                    isNotFavoritePage = true,
                 )
             }
             }
@@ -380,6 +438,8 @@ fun Gryffindor(navController: NavHostController, vm: CharactersViewModel) {
                     cardColor = Color(0xFF740001),
                     navController = navController,
                     character = character,
+                    viewModel = vm,
+                    isNotFavoritePage = true,
                 )
             }
             }
@@ -427,6 +487,8 @@ fun Ravenclaw(navController: NavHostController, vm: CharactersViewModel) {
                     cardColor = Color(0xFF0e1a40),
                     navController = navController,
                     character = character,
+                    viewModel = vm,
+                    isNotFavoritePage = true,
                 )
             }
             }
@@ -475,6 +537,8 @@ fun Hufflepuff(navController: NavHostController, vm: CharactersViewModel) {
                     cardColor = Color(0xFFecb939),
                     navController = navController,
                     character = character,
+                    viewModel = vm,
+                    isNotFavoritePage = true,
                 )
             }
             }
@@ -523,6 +587,8 @@ fun Favorite(navController: NavHostController, vm : CharactersViewModel) {
                     cardColor = Color(0xFFFFFFFF),
                     navController = navController,
                     character = character,
+                    viewModel = vm,
+                    isNotFavoritePage = false,
                 )
             }
             }
