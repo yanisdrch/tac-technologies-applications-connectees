@@ -647,32 +647,60 @@ fun CharacterDetails(navController: NavController, vm: CharactersViewModel, show
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Color(0xFF1D1D1D))
-                    .padding(paddingValues), // Apply the padding here
+                    .padding(paddingValues)
+                    .verticalScroll(rememberScrollState()),
                 contentAlignment = Alignment.Center
             ) {
                 if (character == null) {
                     CircularProgressIndicator() // Show a loading spinner
                 } else {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.padding(top = 2.dp, bottom = 100.dp)
+                    ) {
                         // Add the character image
                         val imagePainter = if (character?.image != "") rememberImagePainter(data = character?.image) else painterResource(R.drawable.anonymat)
                         Image(
                             painter = imagePainter,
                             contentDescription = "Character Image",
-                            modifier = Modifier.size(200.dp).padding(top = 16.dp)
+                            modifier = Modifier.size(200.dp).padding(top = 2.dp)
                         )
                         Row {
                             InteractionButton(
                                 isActivated = isFavorite,
-                                onActivate = { vm.addFavorite(character!!); colorFav = Color.Red },
-                                onDeactivate = { vm.deleteFavorite(character!!); colorFav = Color.White },
+                                onActivate = {
+                                    coroutineScope.launch {
+                                        vm.addFavorite(character!!)
+                                        isFavorite = true
+                                        colorFav = Color.Red
+                                    }
+                                },
+                                onDeactivate = {
+                                    coroutineScope.launch {
+                                        vm.deleteFavorite(character!!)
+                                        isFavorite = false
+                                        colorFav = Color.White
+                                    }
+                                },
                                 icon = Icons.Filled.Favorite,
                                 activeColor = Color.Red
                             )
                             InteractionButton(
                                 isActivated = isLiked,
-                                onActivate = { vm.addLike(character!!); colorLike = Color.Blue },
-                                onDeactivate = { vm.removeLike(character!!); colorLike = Color.White },
+                                onActivate = {
+                                    coroutineScope.launch {
+                                        vm.addLike(character!!)
+                                        isLiked = true
+                                        colorLike = Color.Blue
+                                    }
+                                },
+                                onDeactivate = {
+                                    coroutineScope.launch {
+                                        vm.removeLike(character!!)
+                                        isLiked = false
+                                        colorLike = Color.White
+                                    }
+                                },
                                 icon = Icons.Filled.ThumbUp,
                                 activeColor = Color.Blue
                             )
@@ -680,7 +708,7 @@ fun CharacterDetails(navController: NavController, vm: CharactersViewModel, show
                         Column(
                             modifier = Modifier
                                 .fillMaxSize()
-                                .verticalScroll(rememberScrollState())
+
                         ) {
                             Text(
                                 text = "${character?.name ?: "unknown"}",
