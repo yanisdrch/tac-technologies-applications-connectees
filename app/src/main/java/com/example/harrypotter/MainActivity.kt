@@ -91,6 +91,9 @@ fun CharactersView(
 ) {
     val dateDialogState = remember { mutableStateOf(false) }
 
+    val showDisplayButton = remember { mutableStateOf(true) }
+    showDisplayButton.value = true
+
     // on mémorise l'état du menu (ouvert ou fermé)
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
 
@@ -161,7 +164,7 @@ fun CharactersView(
     {
         Scaffold(
             topBar = {
-                MyTopAppBar(contextForToast, dateDialogState, vm) {
+                MyTopAppBar(contextForToast, dateDialogState, vm, showDisplayButton) {
                     // comportement du bouton de menu
                     coroutineScope.launch {
                         drawerState.open()
@@ -196,7 +199,7 @@ fun CharactersView(
                 composable("characterDetail/{id}") { backStackEntry ->
                     val id = backStackEntry.arguments?.getString("id")
                     vm.getCharacter(id!!)
-                    CharacterDetails(navController, vm)
+                    CharacterDetails(navController, vm,  showDisplayButton)
                 }
             }
         }
@@ -205,7 +208,7 @@ fun CharactersView(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MyTopAppBar(context: Context, dialogState: MutableState<Boolean>, vm: CharactersViewModel, onNavIconClick: () -> Unit) {
+fun MyTopAppBar(context: Context, dialogState: MutableState<Boolean>, vm: CharactersViewModel, showDisplayButton: MutableState<Boolean>, onNavIconClick: () -> Unit) {
     TopAppBar(
         title = { Text(text = "Harry Potter", style = TextStyle(fontSize = 44.sp, fontFamily = FontFamily(Font(resId = R.font.harryp_font)))) },
         modifier = Modifier,
@@ -222,6 +225,7 @@ fun MyTopAppBar(context: Context, dialogState: MutableState<Boolean>, vm: Charac
             }
         },
         actions = {
+            if (showDisplayButton.value) {
             IconButton(onClick = {
                 Toast.makeText(context, "Affichage changé", Toast.LENGTH_SHORT)
                     .show()
@@ -234,6 +238,7 @@ fun MyTopAppBar(context: Context, dialogState: MutableState<Boolean>, vm: Charac
                     Icon(NavigationItem.List.icon, contentDescription = "List")
                 }
             }
+        }
         }
     )
 }

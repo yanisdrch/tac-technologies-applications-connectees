@@ -52,7 +52,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -602,7 +604,7 @@ fun Favorite(navController: NavHostController, vm : CharactersViewModel) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 // affiché lorsque l'utilisateur appuie sur un personnage pour en avoir la description
-fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
+fun CharacterDetails(navController: NavController, vm: CharactersViewModel, showDisplayButton: MutableState<Boolean>) {
     val character by vm.selectedCharacter.collectAsState(null)
     val coroutineScope = rememberCoroutineScope()
     var colorFav by remember { mutableStateOf(Color.White) }
@@ -610,6 +612,13 @@ fun CharacterDetails(navController: NavController, vm: CharactersViewModel) {
     var isFavorite by remember { mutableStateOf(false) }
     var isLiked by remember { mutableStateOf(false) }
 
+    DisposableEffect(key1 = character) {
+        showDisplayButton.value = false
+
+        onDispose {
+            showDisplayButton.value = true
+        }
+    }
     LaunchedEffect(character) {
         coroutineScope.launch {
             if (character != null) {
