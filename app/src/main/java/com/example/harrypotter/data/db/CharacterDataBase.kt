@@ -1,7 +1,6 @@
 package com.example.harrypotter.data.db
 
 import android.content.Context
-import android.util.Log
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -25,21 +24,12 @@ abstract class CharacterDataBase : RoomDatabase() {
 
         fun getDatabase(context: Context): CharacterDataBase {
 
-            // uniquement pour les tests, on vide la BDD à chaque fois (run from scratch), donc pas besoin
-            // de gérer le changement de numéro de version
-            // Ne pas oublier de retirer cette ligne à la fin !!!!
-            if (context.deleteDatabase(CHARACTER_DATABASE)) Log.d("JC", "RESET de la BDD OK") else Log.d("JC", "RESET de la BDD PAS OK !!!")
-
             return instance ?: synchronized(this) {
                 instance ?: Room.databaseBuilder(
                     context.applicationContext,
                     CharacterDataBase::class.java,
                     CHARACTER_DATABASE
                 )
-                    // Cette ligne provoque la suppression et la recréation de la base de données en cas de migration
-                    // .fallbackToDestructiveMigration()
-                    // Cette ligne provoque (en théorie) le préremplissage de la BDD, mais KO pour le moment :-(
-                    // .addCallback(CharacterDatabaseCallback())
                     .build()
             }
         }
