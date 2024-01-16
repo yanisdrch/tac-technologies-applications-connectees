@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -159,19 +160,11 @@ fun CharacterItemViewList2(
                     .padding(top = 5.dp)
                     .clip(RoundedCornerShape(10.dp))
             )
-            Box (
-                contentAlignment = Alignment.TopCenter,
-                modifier = Modifier.padding(start = 5.dp, top = 10.dp, end = 5.dp, bottom = 10.dp)
+            Column (
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.padding(start = 5.dp, top = 2.dp, end = 5.dp, bottom = 10.dp)
             ) {
-                Text(
-                    text = character.name,
-                    style = TextStyle(
-                        fontSize = 25.sp,
-                        fontFamily = FontFamily(Font(resId = R.font.harryp_font)),
-                        color = textHeadColor
-                    ),
-                    textAlign = TextAlign.Center
-                )
                 if (isNotFavoritePage) {
                     var colorFav by remember { mutableStateOf(Color.White) }
                     var colorLike by remember { mutableStateOf(Color.White) }
@@ -185,7 +178,7 @@ fun CharacterItemViewList2(
                             colorLike = Color.Blue
                         }
                     }
-                    Row(modifier = Modifier.padding(top = 25.dp)){
+                    Row(modifier = Modifier.padding(top = 5.dp)){
                         IconButton(
                             modifier = Modifier.size(24.dp),
                             onClick = {
@@ -220,8 +213,18 @@ fun CharacterItemViewList2(
                             Icon(imageVector = Icons.Filled.Favorite, contentDescription = null, tint = colorFav)
                         }
                     }
-
                 }
+
+                Text(
+                    text = character.name,
+                    style = TextStyle(
+                        fontSize = 25.sp,
+                        fontFamily = FontFamily(Font(resId = R.font.harryp_font)),
+                        color = textHeadColor
+                    ),
+                    textAlign = TextAlign.Center ,
+                    modifier = Modifier.padding(bottom = 0.dp)
+                )
             }
         }
     }
